@@ -1,0 +1,539 @@
+/* =========================================================================
+   JLAB home — 2026-12-21
+   컨셉: JLAB = 기록을 연구하는 회사. 앱 회사가 아니라 '연구소'처럼.
+   검은 바탕 + 흰/미색 글씨 + 봄날 그린 포인트 하나. (빨간 낙관·인장 없음)
+   모바일 우선, 본문 최소 17px, 대비 세게.
+   ========================================================================= */
+
+@font-face {
+  font-family: "Gmarket Sans";
+  src: url("assets/fonts/gmarket-light.woff") format("woff");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gmarket Sans";
+  src: url("assets/fonts/gmarket-medium.woff") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gmarket Sans";
+  src: url("assets/fonts/gmarket-bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #0a0a0a;
+  --panel: #101310;
+  --ink: #f5f3ee;
+  --ink-soft: #cfccc4;
+  --ink-mute: #a9a69e;
+  --grey: #cfcfcf;
+  --green: #35c759;
+  --line: rgba(255, 255, 255, 0.1);
+  --radius: 20px;
+  --wrap: 1080px;
+  --sans: "Gmarket Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.72;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: inherit; }
+
+::selection { background: var(--green); color: #04120a; }
+
+:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: min(100% - 44px, var(--wrap));
+  margin-inline: auto;
+}
+
+/* ---------- header ---------- */
+
+.top { padding: 16px 0; }
+
+.top-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.brand img { width: auto; height: 38px; }
+
+.brand-name {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  line-height: 1;
+}
+
+.nav { display: none; gap: 26px; }
+
+.nav a {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding: 4px 0;
+  transition: color 0.15s ease;
+}
+
+.nav a:hover { color: var(--ink); }
+
+@media (min-width: 760px) {
+  .nav { display: flex; }
+}
+
+/* ---------- shared type ---------- */
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--green);
+}
+
+.eyebrow::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 24px;
+  height: 2px;
+  background: var(--green);
+}
+
+h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.035em; }
+
+h2 {
+  font-size: clamp(2.05rem, 6.2vw, 3.4rem);
+  line-height: 1.2;
+  margin-bottom: 22px;
+}
+
+.lead {
+  margin: 0 0 18px;
+  font-size: clamp(1.2rem, 4.4vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.lead strong, .body strong { color: var(--green); font-weight: 700; }
+
+.body {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 1.1rem;
+  line-height: 1.82;
+  color: var(--ink-soft);
+}
+
+.body.small { font-size: 1.0625rem; color: var(--ink-mute); margin-top: 16px; }
+
+/* ---------- hero : JLAB 인트로 모션의 마지막 장면 ---------- */
+
+.hero {
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - 70px);
+  padding: clamp(16px, 4vw, 36px) 0 clamp(36px, 7vw, 64px);
+}
+
+.hero-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-kicker {
+  margin: 0 0 clamp(22px, 5vw, 40px);
+  font-size: 1.0625rem;
+  font-weight: 300;
+  letter-spacing: 0.26em;
+  color: var(--grey);
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(4.2rem, 26.5vw, 10.75rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.hero-title b { font-weight: 700; }
+
+.hero-who {
+  font-size: 0.22em;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  color: var(--grey);
+}
+
+.hero-thin {
+  font-size: 0.42em;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: #ececec;
+}
+
+.hero-en {
+  margin: clamp(16px, 3.6vw, 26px) 0 0;
+  font-size: clamp(1.0625rem, 3vw, 1.3rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--grey);
+}
+
+.hero-rule {
+  width: 46px;
+  height: 3px;
+  margin-top: clamp(26px, 6vw, 46px);
+  border-radius: 2px;
+  background: var(--green);
+}
+
+.hero-logo {
+  width: auto;
+  height: clamp(98px, 24vw, 168px);
+  margin-top: clamp(22px, 5vw, 38px);
+}
+
+@media (min-width: 900px) {
+  .hero-title { font-size: 9.5rem; }
+  .hero-kicker { margin-bottom: 30px; }
+  .hero-en { margin-top: 22px; }
+  .hero-rule { margin-top: 34px; }
+  .hero-logo { height: 140px; margin-top: 28px; }
+}
+
+/* ---------- slogan band ---------- */
+
+.slogan-band {
+  padding: clamp(22px, 4vw, 32px) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.slogan {
+  margin: 0;
+  font-size: clamp(1.25rem, 4.4vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.slogan em { font-style: normal; color: var(--green); }
+
+/* ---------- sections ---------- */
+
+.section {
+  padding: clamp(64px, 11vw, 120px) 0;
+}
+
+.section + .section { border-top: 1px solid var(--line); }
+
+/* JLAB */
+
+.statement {
+  margin: 0 0 14px;
+  font-size: clamp(1.55rem, 5.2vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.statement-2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 4vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--green);
+}
+
+.origin {
+  margin-top: clamp(30px, 6vw, 44px);
+  padding: 26px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.origin h3 {
+  margin-bottom: 10px;
+  font-size: clamp(1.3rem, 4vw, 1.6rem);
+  line-height: 1.35;
+}
+
+.origin p {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+.about .body { margin-top: 28px; }
+
+.words {
+  list-style: none;
+  margin: 30px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.words li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+}
+
+.word-lat {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.word-ko { font-size: 1.0625rem; color: var(--ink-mute); }
+
+@media (min-width: 680px) {
+  .words { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+}
+
+/* 봄날 */
+
+.features {
+  display: grid;
+  gap: 14px;
+  margin-top: 44px;
+}
+
+.feature {
+  padding: 24px 22px 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.num {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--green);
+}
+
+.feature h3 {
+  margin-bottom: 8px;
+  font-size: clamp(1.4rem, 4vw, 1.65rem);
+  line-height: 1.3;
+}
+
+.feature p {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 640px) {
+  .features { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+}
+
+.notice {
+  margin: 28px 0 0;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--green);
+  border-radius: 14px;
+  background: var(--panel);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* 봄이 */
+
+.bomi-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-areas: "copy" "art";
+}
+
+.bomi-copy { grid-area: copy; }
+
+.bomi-art {
+  grid-area: art;
+  margin: 8px auto 0;
+  width: min(78vw, 320px);
+}
+
+.bomi-art img {
+  width: 100%;
+}
+
+@media (min-width: 820px) {
+  .bomi-grid {
+    grid-template-columns: minmax(0, 360px) 1fr;
+    grid-template-areas: "art copy";
+    align-items: center;
+    gap: 64px;
+  }
+  .bomi-art { margin: 0; width: 100%; }
+}
+
+/* 캠페인 */
+
+.campaign-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.campaign-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px 18px;
+  align-items: start;
+  padding: clamp(22px, 4vw, 34px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.campaign-list li:last-child { border-bottom: 1px solid var(--line); }
+
+.c-no {
+  padding-top: 0.55em;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--green);
+}
+
+.campaign-list p {
+  margin: 0;
+  font-size: clamp(1.55rem, 4.8vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.campaign-list em { font-style: normal; color: var(--green); }
+
+/* 문의 */
+
+.contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 560px;
+  margin-top: 32px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+}
+
+.contact-label { font-size: 1.15rem; font-weight: 700; color: var(--ink-soft); }
+
+.contact-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.contact-value::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--green);
+  vertical-align: 0.12em;
+}
+
+/* footer */
+
+.foot {
+  border-top: 1px solid var(--line);
+  padding: 36px 0 54px;
+  font-size: 1.0625rem;
+  color: var(--ink-mute);
+}
+
+.foot-in { display: flex; flex-direction: column; gap: 6px; }
+
+.foot p { margin: 0; }
+
+.foot-sub { color: var(--ink-mute); }
+.foot p:first-child { color: var(--ink-soft); font-weight: 500; }
+
+@media (min-width: 720px) {
+  .foot-in { flex-direction: row; justify-content: space-between; align-items: center; gap: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
