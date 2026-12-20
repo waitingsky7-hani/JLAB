@@ -7,7 +7,15 @@
 
 ## 문구 바꾸기 (1분)
 
-**`content.js` 한 파일만 고치면 됩니다.** 따옴표 안의 글자만 바꿔 커밋·푸시하면 1분 안에 주소에 반영됩니다.
+**`content.js` 한 파일만 고치면 됩니다.** 따옴표 안의 글자만 바꿔 커밋한 뒤 **main과 gh-pages 두 브랜치에 함께 푸시**하면 1분 안에 주소에 반영됩니다.
+
+```
+git commit -am "문구 수정"
+git push origin main main:gh-pages
+```
+
+(GitHub Pages가 `gh-pages` 브랜치의 `/`를 보고 배포합니다. `main`에만 올리면 라이브 주소는 바뀌지 않습니다.)
+GitHub 웹에서 고칠 때는 `gh-pages` 브랜치의 `content.js`를 직접 고쳐야 바로 반영됩니다.
 `<strong>`, `<em>`, `<br>` 같은 HTML 태그도 그대로 넣을 수 있습니다.
 
 - 첫 화면: `hero.kicker` · `hero.who`(우린) · `hero.record`(기록) · `hero.eul`(을) · `hero.study`(연구) · `hero.rest`(합니다.) · `hero.en`
