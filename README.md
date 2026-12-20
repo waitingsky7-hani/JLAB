@@ -1,6 +1,6 @@
 # JLAB 공식 홈페이지
 
-- 주소: https://waitingsky7-hani.github.io/jlab/
+- 주소: https://waitingsky7-hani.github.io/JLAB/ (저장소 이름이 대문자 JLAB이라 주소도 대문자)
 - 회사: **JLAB (제이랩)** — Journal(기록) + Laboratory(연구소) = 기록을 연구하는 회사
 - 브랜드: **봄날 (BOM NAL)** — 진료·복용약·병원별 기록을 가족이 함께 남기는 건강기록 앱
 - 마스코트: **봄이** (1살 — 초록 베레모, 수첩, 노란 몽땅연필)
