@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>봄날 홈페이지 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000000;
+  --white:#ffffff;
+  --red:#9e1b32;
+  --red-bright:#c8102e;
+  --pink:#fdeef1;
+  --pink-2:#fbd9e0;
+  --green:#e7f1e2;
+  --yellow:#fff0b8;
+  --line:#000000;
+  --text-scale:1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--white);
+  color:var(--black);
+  font-family:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  font-size:calc(18px * var(--text-scale));
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  overflow-x:hidden;
+}
+body.large-text{--text-scale:1.14}
+a{color:var(--black)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--red);outline-offset:3px}
+.wrap{width:min(1120px,100%);margin:0 auto;padding-inline:20px}
+@media(min-width:720px){.wrap{padding-inline:40px}}
+
+/* ---------- 검토 메모 (의견 먼저) ---------- */
+.memo{background:var(--black);color:var(--white)}
+.memo .wrap{padding-block:22px 26px}
+.memo h2{margin:0 0 10px;font-size:1.05rem;letter-spacing:.02em}
+.memo h2 .tag{display:inline-block;background:var(--red);color:var(--white);padding:2px 10px;border-radius:999px;font-size:.85rem;margin-right:8px;vertical-align:2px}
+.memo ul{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:1rem}
+.memo strong{color:var(--yellow)}
+.memo p{margin:12px 0 0;font-size:.92rem;color:var(--white)}
+
+/* ---------- CI 락업: 봄날 글자 + 빨간 낙관 (항상 함께) ---------- */
+.ci{display:inline-flex;align-items:center;gap:.28em;line-height:1;text-decoration:none;color:var(--black)}
+.ci .word{font-family:"Noto Serif KR",serif;font-weight:900;letter-spacing:.04em}
+.ci .seal{
+  flex:none;display:grid;place-items:center;
+  background:var(--red-bright);color:var(--white);
+  font-family:"Noto Serif KR",serif;font-weight:900;
+  border-radius:12%;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);
+  transform:rotate(-3deg);
+}
+.ci--header{font-size:34px}
+.ci--header .seal{width:38px;height:38px;font-size:22px}
+.ci--hero{font-size:clamp(88px,26vw,168px)}
+.ci--hero .seal{width:clamp(54px,14vw,88px);height:clamp(54px,14vw,88px);font-size:clamp(32px,8vw,52px)}
+.ci--footer{font-size:30px;color:var(--white)}
+.ci--footer .seal{width:34px;height:34px;font-size:20px}
+
+/* ---------- 헤더 ---------- */
+header{border-bottom:3px solid var(--line);position:sticky;top:0;background:var(--white);z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:14px}
+nav{display:flex;gap:4px;align-items:center}
+nav a{
+  display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;
+  font-weight:700;text-decoration:none;border-radius:999px;font-size:1rem;
+}
+nav a:hover{background:var(--pink)}
+@media(max-width:560px){nav a.hide-s{display:none}}
+.size-btn{
+  min-height:44px;padding:8px 16px;border:3px solid var(--black);border-radius:999px;
+  background:var(--white);color:var(--black);font-weight:900;font-size:.95rem;
+}
+.size-btn[aria-pressed="true"]{background:var(--black);color:var(--white)}
+
+/* ---------- 히어로 ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--white) 0%,var(--pink) 100%)}
+.hero .wrap{padding-block:52px 64px;position:relative;z-index:2}
+.hero .kicker{font-weight:900;color:var(--red);font-size:1.05rem;margin:0 0 6px;letter-spacing:.06em}
+.hero h1{margin:0}
+.hero .slogan{
+  font-family:"Noto Serif KR",serif;font-weight:800;
+  font-size:clamp(1.9rem,7.5vw,3.4rem);line-height:1.25;margin:26px 0 0;max-width:14em;
+}
+.hero .slogan em{font-style:normal;color:var(--red)}
+.hero .lead{font-size:1.2rem;max-width:34em;margin:18px 0 0;font-weight:500}
+.hero .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:56px;
+  padding:12px 28px;border-radius:999px;font-weight:900;font-size:1.1rem;text-decoration:none;
+  border:3px solid var(--black);
+}
+.btn--solid{background:var(--black);color:var(--white)}
+.btn--solid:hover{background:var(--red);border-color:var(--red)}
+.btn--ghost{background:var(--white);color:var(--black)}
+.btn--ghost:hover{background:var(--yellow)}
+.hero-art{position:absolute;inset:0;z-index:1;pointer-events:none}
+.petal{position:absolute;border-radius:80% 0 80% 0;background:var(--pink-2);opacity:.9;animation:fall linear infinite}
+@keyframes fall{
+  0%{transform:translate3d(0,-8vh,0) rotate(0deg)}
+  100%{transform:translate3d(-6vw,108%,0) rotate(320deg)}
+}
+.hero .sun{display:none}
+@media(min-width:900px){.hero .sun{display:block;position:absolute;right:5vw;top:44px;width:280px;height:280px;border-radius:50%;background:var(--yellow);border:3px solid var(--black);z-index:0}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .petal{animation:none}
+  .reveal{transition:none!important;opacity:1!important;transform:none!important}
+}
+
+/* ---------- 섹션 공통 ---------- */
+section{padding-block:64px}
+.sec-head{margin-bottom:34px}
+.sec-head .no{font-weight:900;color:var(--red);font-size:1rem;letter-spacing:.14em;margin:0}
+.sec-head h2{
+  font-family:"Noto Serif KR",serif;font-weight:900;line-height:1.2;
+  font-size:clamp(2rem,8vw,3.2rem);margin:8px 0 0;
+}
+.sec-head p{font-size:1.15rem;max-width:36em;margin:14px 0 0;font-weight:500}
+.reveal{opacity:1}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- 제품 원칙 ---------- */
+.principles{display:grid;gap:18px}
+@media(min-width:820px){.principles{grid-template-columns:repeat(3,1fr)}}
+.card{border:3px solid var(--black);border-radius:24px;padding:28px 24px;background:var(--white)}
+.card:nth-child(1){background:var(--pink)}
+.card:nth-child(2){background:var(--green)}
+.card:nth-child(3){background:var(--yellow)}
+.card .num{font-family:"Noto Serif KR",serif;font-weight:900;font-size:2.6rem;line-height:1;color:var(--red)}
+.card h3{font-size:1.55rem;margin:14px 0 8px;line-height:1.3}
+.card p{margin:0;font-size:1.08rem;font-weight:500}
+
+/* ---------- 하루의 흐름 ---------- */
+.day{background:var(--black);color:var(--white)}
+.day .sec-head .no{color:var(--yellow)}
+.day .sec-head p{color:var(--white)}
+.timeline{display:grid;gap:0;border-top:2px solid var(--white)}
+.step{
+  display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:baseline;
+  padding:26px 4px;border-bottom:2px solid var(--white);
+}
+.step .time{font-family:"Noto Serif KR",serif;font-weight:900;font-size:1.5rem;color:var(--yellow)}
+.step h3{margin:0 0 6px;font-size:1.4rem}
+.step p{margin:0;font-size:1.08rem}
+@media(max-width:520px){.step{grid-template-columns:1fr;gap:4px}}
+
+/* ---------- 만남의 순서 ---------- */
+.how{display:grid;gap:18px}
+@media(min-width:820px){.how{grid-template-columns:repeat(3,1fr)}}
+.how article{padding:6px 2px}
+.how .dot{
+  width:56px;height:56px;border-radius:50%;border:3px solid var(--black);
+  display:grid;place-items:center;font-weight:900;font-size:1.3rem;background:var(--white);
+}
+.how article:nth-child(2) .dot{background:var(--pink-2)}
+.how article:nth-child(3) .dot{background:var(--green)}
+.how h3{font-size:1.45rem;margin:16px 0 8px}
+.how p{margin:0;font-size:1.08rem;font-weight:500}
+
+/* ---------- FAQ ---------- */
+.faq{background:var(--pink)}
+.faq-list{display:grid;gap:14px}
+details{border:3px solid var(--black);border-radius:18px;background:var(--white);overflow:hidden}
+summary{
+  min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px 22px;font-weight:900;font-size:1.2rem;cursor:pointer;list-style:none;
+}
+summary::-webkit-details-marker{display:none}
+summary .plus{flex:none;width:36px;height:36px;border:3px solid var(--black);border-radius:50%;display:grid;place-items:center;font-size:1.3rem;line-height:1;transition:transform .25s ease}
+details[open ] summary .plus{transform:rotate(45deg);background:var(--yellow)}
+details .answer{padding:0 22px 22px;font-size:1.1rem;font-weight:500}
+details .answer p{margin:0}
+
+/* ---------- 디자인 설명 3줄 ---------- */
+.why{border-top:3px solid var(--black)}
+.why ol{margin:0;padding:0;list-style:none;display:grid;gap:16px;counter-reset:why}
+.why li{
+  counter-increment:why;display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;
+  font-size:1.22rem;font-weight:700;line-height:1.55;
+}
+.why li::before{
+  content:counter(why);width:52px;height:52px;border-radius:50%;
+  background:var(--red);color:var(--white);display:grid;place-items:center;
+  font-family:"Noto Serif KR",serif;font-weight:900;font-size:1.4rem;
+}
+
+/* ---------- 푸터: JLAB 한 줄 ---------- */
+footer{background:var(--black);color:var(--white);padding-block:44px 52px}
+footer .wrap{display:grid;gap:18px}
+footer .jlab{margin:0;font-size:1.15rem;font-weight:700}
+footer .jlab strong{color:var(--yellow);letter-spacing:.08em}
+</style>
+</head>
+<body>
+
+<!-- 의견 먼저: 시안 검토 메모 (실제 홈페이지에는 포함되지 않는 영역) -->
+<aside class="memo" aria-label="시안 검토 의견">
+  <div class="wrap">
+    <h2><span class="tag">먼저, 의견</span>놓치기 쉬운 위험 세 가지</h2>
+    <ul>
+      <li><strong>CI 원본 파일이 없어</strong> ‘봄날 글자 + 빨간 낙관’ 조합으로 재현했습니다. 실제 공개 전에는 원본 벡터 파일로 교체해야 글자 모양·낙관 위치가 정확해집니다.</li>
+      <li><strong>제품 실사진·사양이 없어</strong> 효능·가격·수치를 단정하지 않았습니다. 사진과 확정 정보가 오면 히어로와 원칙 카드에 그대로 얹을 수 있는 구조로 만들었습니다.</li>
+      <li><strong>연락처를 뺐기 때문에</strong> 문의 동선이 없습니다. 공개 시점에는 문의 채널을 어디에 둘지 먼저 정하는 편이 좋습니다.</li>
+    </ul>
+    <p>아래부터가 홈페이지 시안 본문입니다. 이 메모 영역은 실제 홈페이지에는 넣지 않는 것을 권합니다.</p>
+  </div>
+</aside>
+
+<header>
+  <div class="wrap">
+    <a class="ci ci--header" href="#top" aria-label="봄날 홈으로">
+      <span class="word">봄날</span><span class="seal" aria-hidden="true">봄</span>
+    </a>
+    <nav aria-label="주요 메뉴">
+      <a class="hide-s" href="#product">제품 소개</a>
+      <a class="hide-s" href="#day">하루의 봄날</a>
+      <a href="#faq">궁금한 점</a>
+      <button class="size-btn" id="sizeBtn" type="button" aria-pressed="false">글자 크게</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 히어로 -->
+  <div class="hero">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="hero-art" id="petals" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="kicker">계절이 바뀌는 자리에서</p>
+      <h1>
+        <span class="ci ci--hero" role="img" aria-label="봄날">
+          <span class="word" aria-hidden="true">봄날</span><span class="seal" aria-hidden="true">봄</span>
+        </span>
+      </h1>
+      <p class="slogan">가장 가벼운 계절이,<br>가장 <em>선명하게</em> 옵니다.</p>
+      <p class="lead">봄날은 일상의 시작을 가볍게 여는 제품입니다. 복잡한 설명 대신, 매일 손이 가는 자리에서 조용히 제 몫을 합니다.</p>
+      <div class="cta-row">
+        <a class="btn btn--solid" href="#product">제품 살펴보기</a>
+        <a class="btn btn--ghost" href="#day">하루의 봄날 보기</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 제품 소개 -->
+  <section id="product" aria-labelledby="product-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="no">01 · 제품 소개</p>
+        <h2 id="product-title">봄날은 이렇게<br>만들어졌습니다</h2>
+        <p>더하는 것보다 덜어내는 쪽을 골랐습니다. 매일 쓰는 물건일수록, 설명이 짧아야 오래 갑니다.</p>
+      </div>
+      <div class="principles">
+        <article class="card reveal">
+          <div class="num" aria-hidden="true">01</div>
+          <h3>가볍게 시작합니다</h3>
+          <p>준비하는 시간이 짧습니다. 생각나면 바로 꺼내 쓸 수 있게, 첫 동작부터 단순하게 설계했습니다.</p>
+        </article>
+        <article class="card reveal">
+          <div class="num" aria-hidden="true">02</div>
+          <h3>선명하게 보입니다</h3>
+          <p>큰 글자와 또렷한 대비로, 밝은 곳에서도 어두운 곳에서도 읽는 데 힘이 들지 않습니다.</p>
+        </article>
+        <article class="card reveal">
+          <div class="num" aria-hidden="true">03</div>
+          <h3>오래 곁에 둡니다</h3>
+          <p>계절이 바뀌어도 자리를 지킵니다. 유행보다 손에 익는 감각을 먼저 생각했습니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 하루의 흐름 -->
+  <section class="day" id="day" aria-labelledby="day-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="no">02 · 하루의 봄날</p>
+        <h2 id="day-title">아침부터 저녁까지,<br>같은 자리에서</h2>
+        <p>봄날은 특별한 날보다 평범한 날에 더 자주 쓰입니다.</p>
+      </div>
+      <div class="timeline">
+        <div class="step reveal">
+          <div class="time">아침</div>
+          <div>
+            <h3>하루를 여는 첫 동작</h3>
+            <p>눈을 뜨고 가장 먼저 손이 가는 자리. 봄날은 그 짧은 순간을 가볍게 만듭니다.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="time">낮</div>
+          <div>
+            <h3>바쁜 시간에도 또렷하게</h3>
+            <p>서둘러 확인할 때도 글자와 표시가 선명해서, 다시 볼 필요가 없습니다.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="time">저녁</div>
+          <div>
+            <h3>조용히 정리하는 시간</h3>
+            <p>하루를 마무리할 때 곁에 두기 좋은 차분함. 봄날은 소란스럽지 않습니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 만남의 순서 -->
+  <section aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="no">03 · 이렇게 만나요</p>
+        <h2 id="how-title">어렵지 않게,<br>세 걸음이면 됩니다</h2>
+      </div>
+      <div class="how">
+        <article class="reveal">
+          <div class="dot" aria-hidden="true">1</div>
+          <h3>꺼내 둡니다</h3>
+          <p>자주 지나는 자리에 두세요. 눈에 보이는 곳에 있을 때 가장 자주 쓰입니다.</p>
+        </article>
+        <article class="reveal">
+          <div class="dot" aria-hidden="true">2</div>
+          <h3>그대로 씁니다</h3>
+          <p>따로 익힐 것이 없습니다. 처음 보는 사람도 바로 사용할 수 있게 만들었습니다.</p>
+        </article>
+        <article class="reveal">
+          <div class="dot" aria-hidden="true">3</div>
+          <h3>계속 곁에 둡니다</h3>
+          <p>쓰는 습관이 자리 잡으면, 봄날은 계절이 바뀌어도 같은 자리에 있습니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="no">04 · 궁금한 점</p>
+        <h2 id="faq-title">자주 묻는 질문</h2>
+      </div>
+      <div class="faq-list">
+        <details class="reveal">
+          <summary>봄날은 어떤 제품인가요?<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="answer"><p>일상의 시작을 가볍게 여는 제품입니다. 복잡한 기능보다 매일 손이 가는 단순함을 먼저 생각했습니다.</p></div>
+        </details>
+        <details class="reveal">
+          <summary>처음 쓰는 사람도 어렵지 않나요?<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="answer"><p>네. 따로 설명서를 읽지 않아도 바로 쓸 수 있도록, 첫 동작부터 단순하게 설계했습니다.</p></div>
+        </details>
+        <details class="reveal">
+          <summary>글자가 잘 보이나요?<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="answer"><p>큰 글자와 또렷한 명도 대비를 기준으로 만들었습니다. 이 페이지 오른쪽 위의 ‘글자 크게’ 버튼으로 더 크게 볼 수도 있습니다.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 왜 이 디자인인가: 3줄 -->
+  <section class="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="no">디자인 설명</p>
+        <h2 id="why-title">왜 이 디자인을 골랐나요</h2>
+      </div>
+      <ol>
+        <li class="reveal"><span>‘봄날 글자 + 빨간 낙관’ CI를 화면의 주인공으로 세워, 사진이 없어도 브랜드가 먼저 기억되게 했습니다.</span></li>
+        <li class="reveal"><span>순수 검정 #000000과 흰 바탕, 연한 봄빛 색면만으로 큰 글씨·고대비(4.5:1 이상)를 지켜 누구나 편하게 읽게 했습니다.</span></li>
+        <li class="reveal"><span>모바일 390px에서 한 손으로 읽히는 세로 흐름에 꽃잎 움직임만 살짝 얹어, 가볍지만 소란스럽지 않은 봄의 인상을 남겼습니다.</span></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="ci ci--footer" role="img" aria-label="봄날">
+      <span class="word" aria-hidden="true">봄날</span><span class="seal" aria-hidden="true">봄</span>
+    </span>
+    <p class="jlab"><strong>JLAB</strong> — 봄날을 만드는 회사입니다.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // 글자 크게 토글
+  var btn = document.getElementById('sizeBtn');
+  btn.addEventListener('click', function(){
+    var on = document.body.classList.toggle('large-text');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? '글자 보통으로' : '글자 크게';
+  });
+
+  // 꽃잎 (움직임 줄이기 설정 존중)
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce){
+    var box = document.getElementById('petals');
+    for(var i=0;i<14;i++){
+      var p = document.createElement('span');
+      p.className = 'petal';
+      var size = 10 + Math.random()*16;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = (Math.random()*100) + '%';
+      p.style.top = '-40px';
+      p.style.animationDuration = (9 + Math.random()*8) + 's';
+      p.style.animationDelay = (-Math.random()*12) + 's';
+      box.appendChild(p);
+    }
+  }
+
+  // 스크롤 등장
+  var items = document.querySelectorAll('.reveal');
+  if(reduce || !('IntersectionObserver' in window)){
+    items.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold: 0.12});
+    items.forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>

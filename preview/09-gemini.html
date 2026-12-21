@@ -1,0 +1,1157 @@
+<!--
+[봄날 홈페이지 시안 — 디자인 설명 3줄]
+1. 토스 결(01~03 화이트·연회색 교차, 굵은 차콜 타이포) → 노션 결(04 따뜻한 크림 무드와 봄이 캐릭터·예시 미리보기) → 애플 결(05 절제된 여백과 JLAB 한 줄 소개)로 리듬을 구성하고, 공식 슬로건("기억에 맡기지 마세요. 봄날에 남기세요.")과 인라인 문구 데이터 분리를 반영했습니다.
+2. 출시 알림 받기는 이메일 1칸·필수 동의 체크·허니팟 스팸 차단·정적 안내 메시지만, 봄날 미리보기는 실제 기록 없는 예시 화면 3장과 큰 닫기 버튼 확대 보기 모달만 넣어 로그인·팝업·추적 코드·자동재생 영상을 모두 제외했습니다.
+3. 모바일 390px 우선 설계에 고대비 짙은 그린(#0d6832)·딥 차콜(#191f28, WCAG 4.5:1 이상), min-height·rem 단위·word-break: keep-all, 버튼 최소 높이 48px 및 큰 글씨 전환 버튼을 적용해 어르신 가독성을 높였습니다.
+-->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="description" content="기억에 맡기지 마세요. 봄날에 남기세요. 하루의 메모와 사진을 다음 진료 한 장 요약으로 이어 주는 기록 수첩, 봄날." />
+  <title>봄날 — 기억에 맡기지 마세요. 봄날에 남기세요.</title>
+  <style>
+    :root {
+      --bg-white: #ffffff;
+      --bg-gray: #f2f4f6;
+      --bg-cream: #faf6ef;
+      --bg-cream-card: #fffdf9;
+      --ink: #191f28;
+      --ink-body: #333d4b;
+      --ink-muted: #4e5968;
+      --green: #0d6832;       /* #ffffff 대비 약 6.7:1, #f2f4f6 대비 약 6.1:1, #faf6ef 대비 약 6.3:1 */
+      --green-dark: #094f25;
+      --green-soft: #e7f3ec;
+      --line: #d7dde3;
+      --cream-line: #e4dac9;
+      --radius-lg: 1.25rem;
+      --radius-md: 0.875rem;
+      --radius-sm: 0.625rem;
+      --max-w: 60rem;
+      --shadow-card: 0 0.5rem 1.5rem rgba(25, 31, 40, 0.05);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "맑은 고딕", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    html.text-large {
+      font-size: 18.5px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      letter-spacing: -0.015em;
+      color: var(--ink-body);
+      background-color: var(--bg-white);
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 0.1875rem solid var(--green);
+      outline-offset: 0.1875rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999rem;
+      top: 0.75rem;
+      z-index: 300;
+      display: inline-flex;
+      align-items: center;
+      min-height: 3rem;
+      padding: 0.5rem 1.25rem;
+      border-radius: var(--radius-sm);
+      background: var(--ink);
+      color: var(--bg-white);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      left: 1rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 5vw, 2.5rem);
+    }
+
+    /* 상단 헤더 */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      min-height: 4rem;
+      padding-block: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 3rem;
+      font-size: 1.375rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .font-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3rem;
+      min-width: 3rem;
+      padding: 0.5rem 1rem;
+      border-radius: 999rem;
+      border: 1.5px solid var(--line);
+      background: var(--bg-white);
+      color: var(--ink);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .font-toggle[aria-pressed="true"] {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--bg-white);
+    }
+
+    /* 공통 섹션 */
+    .section {
+      padding-block: clamp(3.5rem, 9vw, 6rem);
+    }
+
+    .section--white {
+      background: var(--bg-white);
+    }
+
+    .section--gray {
+      background: var(--bg-gray);
+    }
+
+    .section--cream {
+      background: var(--bg-cream);
+      border-top: 1px solid var(--cream-line);
+      border-bottom: 1px solid var(--cream-line);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2rem;
+      margin: 0 0 1rem;
+      padding: 0.25rem 0.875rem;
+      border-radius: 999rem;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 0.9375rem;
+      font-weight: 700;
+    }
+
+    .section-title {
+      margin: 0 0 1rem;
+      color: var(--ink);
+      font-size: clamp(1.625rem, 5.2vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.03em;
+    }
+
+    .section-desc {
+      margin: 0 0 2.25rem;
+      max-width: 40rem;
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      color: var(--ink-body);
+    }
+
+    /* 01 히어로 (토스 결) */
+    .hero-title {
+      margin: 0 0 1.25rem;
+      color: var(--ink);
+      font-size: clamp(2rem, 7vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.035em;
+    }
+
+    .hero-title .accent {
+      color: var(--green);
+    }
+
+    .hero-lead {
+      margin: 0 0 2rem;
+      max-width: 38rem;
+      font-size: clamp(1.0625rem, 2.8vw, 1.25rem);
+      line-height: 1.65;
+      color: var(--ink-body);
+    }
+
+    .notify-card {
+      max-width: 34rem;
+      padding: clamp(1.25rem, 4vw, 1.75rem);
+      border-radius: var(--radius-lg);
+      background: var(--bg-gray);
+      border: 1px solid var(--line);
+    }
+
+    .notify-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .notify-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 34rem) {
+      .notify-row {
+        flex-direction: row;
+        align-items: stretch;
+      }
+    }
+
+    .notify-input {
+      flex: 1 1 auto;
+      min-height: 3.25rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #8b95a1;
+      background: var(--bg-white);
+      color: var(--ink);
+      font-size: 1rem;
+    }
+
+    .notify-input::placeholder {
+      color: #6b7684;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3.25rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn--primary {
+      background: var(--green);
+      color: var(--bg-white);
+    }
+    .btn--primary:hover {
+      background: var(--green-dark);
+    }
+
+    .btn--outline {
+      background: var(--bg-white);
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .btn--outline:hover {
+      background: var(--bg-gray);
+    }
+
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.625rem;
+      margin-top: 1rem;
+      min-height: 3rem;
+      padding-top: 0.25rem;
+      cursor: pointer;
+    }
+
+    .consent-row input[type="checkbox"] {
+      width: 1.375rem;
+      height: 1.375rem;
+      margin-top: 0.2rem;
+      flex-shrink: 0;
+      accent-color: var(--green);
+    }
+
+    .consent-text {
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--ink-body);
+    }
+
+    .form-notice {
+      margin: 0.75rem 0 0;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .form-status {
+      margin-top: 0.875rem;
+      padding: 0.875rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .form-status--error {
+      background: #fdecec;
+      color: #8f1d1d;
+      border: 1px solid #e5b3b3;
+    }
+
+    .form-status--success {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid #b4d6c2;
+    }
+
+    .hp-field {
+      position: absolute;
+      left: -9999rem;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    /* 02 왜 봄날인가 (토스 결 카드 3개) */
+    .value-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 48rem) {
+      .value-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+      }
+    }
+
+    .value-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      min-height: 11rem;
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-white);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-num {
+      font-size: 0.9375rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .value-card h3 {
+      margin: 0;
+      font-size: 1.375rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .value-card p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--ink-body);
+    }
+
+    /* 03 기록의 흐름 */
+    .step-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: 3.25rem 1fr;
+      gap: 1rem;
+      align-items: start;
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-gray);
+      border: 1px solid var(--line);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--bg-white);
+      font-size: 1.125rem;
+      font-weight: 800;
+    }
+
+    .step-item h3 {
+      margin: 0 0 0.375rem;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .step-item p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--ink-body);
+    }
+
+    /* 04 봄이 & 미리보기 (노션 결) */
+    .bomi-banner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      margin-bottom: 2.25rem;
+      padding: clamp(1.5rem, 4vw, 2.25rem);
+      border-radius: var(--radius-lg);
+      background: var(--bg-cream-card);
+      border: 1px solid var(--cream-line);
+    }
+
+    @media (min-width: 44rem) {
+      .bomi-banner {
+        grid-template-columns: 11.5rem 1fr;
+        gap: 2rem;
+      }
+    }
+
+    .bomi-figure {
+      margin: 0 auto;
+      width: 10.5rem;
+      max-width: 100%;
+    }
+
+    .bomi-speech {
+      display: inline-block;
+      margin-bottom: 0.75rem;
+      padding: 0.375rem 0.875rem;
+      border-radius: 999rem;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 0.9375rem;
+      font-weight: 700;
+    }
+
+    .bomi-banner h3 {
+      margin: 0 0 0.625rem;
+      font-size: 1.375rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .bomi-banner p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.68;
+      color: var(--ink-body);
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 48rem) {
+      .preview-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+      }
+    }
+
+    .preview-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      width: 100%;
+      min-height: 14rem;
+      padding: 1.375rem;
+      text-align: left;
+      border-radius: var(--radius-lg);
+      background: var(--bg-cream-card);
+      border: 1.5px solid var(--cream-line);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+    }
+
+    .preview-card:hover {
+      border-color: var(--green);
+    }
+
+    .preview-tag {
+      display: inline-block;
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .preview-card h4 {
+      margin: 0 0 0.5rem;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .preview-card p {
+      margin: 0;
+      font-size: 0.96875rem;
+      line-height: 1.6;
+      color: var(--ink-body);
+    }
+
+    .preview-cta {
+      display: inline-flex;
+      align-items: center;
+      min-height: 3rem;
+      margin-top: 0.25rem;
+      font-size: 0.96875rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .disclaimer-note {
+      margin: 1.5rem 0 0;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    /* 확대 보기 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: rgba(25, 31, 40, 0.72);
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 34rem;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.75rem 1.5rem;
+      border-radius: var(--radius-lg);
+      background: var(--bg-white);
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+    }
+
+    .modal-tag {
+      display: inline-block;
+      margin-bottom: 0.5rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999rem;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .modal-title {
+      margin: 0 0 1rem;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .modal-box {
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-cream);
+      border: 1px solid var(--cream-line);
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .modal-close-btn {
+      width: 100%;
+      min-height: 3.5rem;
+    }
+
+    /* 05 JLAB · 문의 (애플 결) */
+    .jlab-section {
+      padding-block: clamp(4.5rem, 12vw, 8rem);
+      text-align: center;
+      background: var(--bg-white);
+    }
+
+    .jlab-name {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+    }
+
+    .jlab-full {
+      margin: 0.375rem 0 1.5rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .jlab-line {
+      margin: 0 auto 2rem;
+      font-size: clamp(1.375rem, 4vw, 1.875rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .inquiry-panel {
+      max-width: 30rem;
+      margin: 1.25rem auto 0;
+      padding: 1.125rem 1.25rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-gray);
+      border: 1px solid var(--line);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--ink-body);
+    }
+
+    .inquiry-panel[hidden] {
+      display: none;
+    }
+
+    .site-footer {
+      padding-block: 1.75rem 2.5rem;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      background: var(--bg-white);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .btn {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#sec-hero">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span id="brand-name">봄날</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="font-toggle" id="font-toggle" aria-pressed="false">큰 글씨</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 01. 봄날 (토스 결 · 화이트) -->
+    <section id="sec-hero" class="section section--white" aria-labelledby="hero-title">
+      <div class="container">
+        <p class="eyebrow" id="hero-eyebrow"></p>
+        <h1 class="hero-title" id="hero-title"></h1>
+        <p class="hero-lead" id="hero-lead"></p>
+
+        <form class="notify-card" id="notify-form" novalidate>
+          <label class="notify-label" for="notify-email" id="notify-label"></label>
+          <div class="notify-row">
+            <input
+              id="notify-email"
+              name="email"
+              type="email"
+              class="notify-input"
+              autocomplete="email"
+              inputmode="email"
+              placeholder="name@example.com"
+              required
+            />
+            <button type="submit" class="btn btn--primary" id="notify-submit"></button>
+          </div>
+
+          <div class="hp-field" aria-hidden="true">
+            <label for="company-website">비워 두세요</label>
+            <input id="company-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <label class="consent-row" for="notify-consent">
+            <input id="notify-consent" type="checkbox" required />
+            <span class="consent-text" id="notify-consent-text"></span>
+          </label>
+
+          <p class="form-notice" id="notify-notice"></p>
+          <div id="notify-status" class="form-status" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 02. 왜 봄날인가 (토스 결 · 연회색) -->
+    <section id="sec-why" class="section section--gray" aria-labelledby="why-title">
+      <div class="container">
+        <p class="eyebrow" id="why-eyebrow"></p>
+        <h2 class="section-title" id="why-title"></h2>
+        <p class="section-desc" id="why-desc"></p>
+        <div class="value-grid" id="value-grid"></div>
+      </div>
+    </section>
+
+    <!-- 03. 기록의 흐름 (토스 결 · 화이트) -->
+    <section id="sec-flow" class="section section--white" aria-labelledby="flow-title">
+      <div class="container">
+        <p class="eyebrow" id="flow-eyebrow"></p>
+        <h2 class="section-title" id="flow-title"></h2>
+        <p class="section-desc" id="flow-desc"></p>
+        <ol class="step-list" id="step-list"></ol>
+      </div>
+    </section>
+
+    <!-- 04. 봄이 · 봄날 미리보기 (노션 결 · 크림) -->
+    <section id="sec-bomi" class="section section--cream" aria-labelledby="bomi-title">
+      <div class="container">
+        <p class="eyebrow" id="bomi-eyebrow"></p>
+        <h2 class="section-title" id="bomi-title"></h2>
+
+        <div class="bomi-banner">
+          <figure class="bomi-figure" aria-label="봄날 마스코트 봄이">
+            <svg viewBox="0 0 180 180" width="180" height="180" role="img" aria-labelledby="bomi-svg-title">
+              <title id="bomi-svg-title">새싹이 돋은 친근한 캐릭터 봄이</title>
+              <circle cx="90" cy="94" r="72" fill="#e7f3ec" />
+              <ellipse cx="90" cy="146" rx="44" ry="10" fill="#d5cbb8" />
+              <!-- 줄기 및 새싹 -->
+              <path d="M90 54 C90 42 90 36 90 30" stroke="#0d6832" stroke-width="5" stroke-linecap="round" fill="none" />
+              <path d="M88 38 C70 22 58 28 60 44 C72 48 83 45 88 38 Z" fill="#1b7f42" />
+              <path d="M92 34 C112 18 126 24 122 40 C110 44 98 42 92 34 Z" fill="#0d6832" />
+              <!-- 몸체 -->
+              <rect x="44" y="54" width="92" height="86" rx="44" fill="#fffdf9" stroke="#191f28" stroke-width="4" />
+              <!-- 볼터치 -->
+              <ellipse cx="66" cy="104" rx="8" ry="5" fill="#f3d4c7" />
+              <ellipse cx="114" cy="104" rx="8" ry="5" fill="#f3d4c7" />
+              <!-- 눈 -->
+              <circle cx="72" cy="92" r="6" fill="#191f28" />
+              <circle cx="108" cy="92" r="6" fill="#191f28" />
+              <circle cx="74" cy="90" r="2" fill="#ffffff" />
+              <circle cx="110" cy="90" r="2" fill="#ffffff" />
+              <!-- 미소 -->
+              <path d="M81 106 Q90 115 99 106" stroke="#191f28" stroke-width="3.5" stroke-linecap="round" fill="none" />
+            </svg>
+          </figure>
+          <div>
+            <span class="bomi-speech" id="bomi-badge"></span>
+            <h3 id="bomi-sub-title"></h3>
+            <p id="bomi-desc"></p>
+          </div>
+        </div>
+
+        <div class="preview-grid" id="preview-grid"></div>
+        <p class="disclaimer-note" id="preview-disclaimer"></p>
+      </div>
+    </section>
+
+    <!-- 05. JLAB · 문의 (애플 결 · 절제된 화이트) -->
+    <section id="sec-jlab" class="jlab-section" aria-labelledby="jlab-title">
+      <div class="container">
+        <p class="jlab-name" id="jlab-title"></p>
+        <p class="jlab-full" id="jlab-full"></p>
+        <p class="jlab-line" id="jlab-line"></p>
+        <button type="button" class="btn btn--outline" id="inquiry-btn" aria-expanded="false" aria-controls="inquiry-panel"></button>
+        <div class="inquiry-panel" id="inquiry-panel" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" id="footer-copy"></div>
+  </footer>
+
+  <!-- 미리보기 확대 모달 -->
+  <div class="modal-backdrop" id="preview-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <span class="modal-tag" id="modal-tag"></span>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <div class="modal-box">
+        <ul class="modal-list" id="modal-list"></ul>
+      </div>
+      <button type="button" class="btn btn--primary modal-close-btn" id="modal-close">닫기</button>
+    </div>
+  </div>
+
+  <script>
+    // content.js 분리 규칙을 단일 HTML 안에서 동일하게 적용한 문구 데이터 객체
+    const CONTENT = {
+      brandName: "봄날",
+      hero: {
+        eyebrow: "01 · 봄날",
+        titleStart: "기억에 맡기지 마세요.",
+        titleAccent: "봄날에 남기세요.",
+        lead: "하루의 짧은 메모와 사진이 차곡차곡 모여, 다음 진료 전 바로 꺼내 보는 한 장의 요약이 됩니다.",
+        notifyLabel: "출시 알림 받기",
+        notifySubmit: "알림 신청",
+        consentText: "출시 소식 안내를 위한 이메일 입력 확인에 동의합니다. (필수)",
+        notice: "정적 시안 화면입니다. 입력하신 이메일은 외부로 전송되거나 저장되지 않습니다.",
+        errorEmail: "올바른 이메일 주소를 입력해 주세요.",
+        errorConsent: "필수 동의 항목에 체크해 주세요.",
+        successMsg: "출시 알림 시안 접수가 확인되었습니다. 실제 정식 오픈 시 서버리스 수신 기능이 연결됩니다."
+      },
+      why: {
+        eyebrow: "02 · 왜 봄날인가",
+        title: "남기기 · 잇기 · 되살리기",
+        desc: "진료실 짧은 시간 안에 기억을 더듬지 않도록, 꼭 필요한 세 가지 기본에만 집중했습니다.",
+        items: [
+          {
+            num: "01",
+            title: "남기기",
+            desc: "증상 메모와 처방전·검사지 사진을 그때그때 가볍게 남겨 두면 날짜별로 안전하게 쌓입니다."
+          },
+          {
+            num: "02",
+            title: "잇기",
+            desc: "지난 기록과 새 메모를 나란히 연결해 달라진 점과 흐름을 한눈에 살필 수 있습니다."
+          },
+          {
+            num: "03",
+            title: "되살리기",
+            desc: "다음 진료 전 꼭 전할 변화와 질문을 큰 글씨 한 장 요약으로 바로 꺼내 봅니다."
+          }
+        ]
+      },
+      flow: {
+        eyebrow: "03 · 기록의 흐름",
+        title: "하루 메모에서 진료 전 한 장 요약까지",
+        desc: "복잡한 메뉴나 긴 입력 없이 세 단계로 자연스럽게 이어집니다.",
+        steps: [
+          {
+            num: "1",
+            title: "하루 메모·사진 남기기",
+            desc: "오늘의 컨디션 한 줄이나 약 봉투·검사지 사진을 부담 없이 올립니다."
+          },
+          {
+            num: "2",
+            title: "흐름 정리·확인",
+            desc: "날짜와 항목별로 묶고, 확실하지 않은 내용은 추측하지 않고 먼저 묻습니다."
+          },
+          {
+            num: "3",
+            title: "다음 진료 한 장 요약",
+            desc: "최근 변화와 여쭤볼 질문을 큰 글씨 한 장에 모아 진료실에서 바로 보여줍니다."
+          }
+        ]
+      },
+      bomi: {
+        eyebrow: "04 · 봄이 · 봄날 미리보기",
+        title: "곁에서 조용히 정리하는 봄이",
+        badge: "기록 도우미 봄이 · 1살",
+        subTitle: "어려운 말 대신 쉬운 말로 함께합니다",
+        desc: "아래 카드를 누르면 실제 개인 기록이 전혀 없는 예시 화면을 큰 글씨로 확대해 살펴볼 수 있습니다.",
+        disclaimer: "※ 위 미리보기는 실제 개인정보나 병원 기록이 없는 가상 예시입니다. 봄날은 진단이나 처방을 대신하지 않습니다.",
+        previews: [
+          {
+            tag: "예시 화면 1 · 가상 데이터",
+            title: "하루 메모 남기기",
+            summary: "아침 컨디션과 짧은 메모를 큰 글씨로 부담 없이 기록한 예시 화면입니다.",
+            details: [
+              "예시 메모: 기상 직후 잠깐 어지러웠고 물을 마신 뒤 편안해짐",
+              "예시 항목: 아침 식후 복약 체크 완료",
+              "첨부 안내: 흐릿한 사진은 억지로 읽지 않고 다시 확인 요청"
+            ]
+          },
+          {
+            tag: "예시 화면 2 · 가상 데이터",
+            title: "날짜·항목별 정리",
+            summary: "서로 다른 날 남긴 메모를 같은 흐름으로 묶어 비교한 예시 화면입니다.",
+            details: [
+              "최근 2주 흐름: 비슷한 컨디션 메모 2회 확인",
+              "확인 단계: 자동 저장 전 사용자가 직접 내용 점검",
+              "공유 원칙: 함께 돌보는 가족과 필요한 범위만 확인"
+            ]
+          },
+          {
+            tag: "예시 화면 3 · 가상 데이터",
+            title: "진료 전 한 장 요약",
+            summary: "짧은 진료 시간에 핵심 변화와 질문을 바로 보여주는 예시 화면입니다.",
+            details: [
+              "최근 변화: 아침 컨디션 메모 2회(휴식 후 완화)",
+              "여쭤볼 질문: 복약 시간대와 수분 섭취 조절 여부 확인",
+              "큰 글씨 설계: 진료실에서도 바로 읽히도록 대비 강화"
+            ]
+          }
+        ]
+      },
+      jlab: {
+        name: "JLAB",
+        full: "Journal Laboratory",
+        line: "우린 기록을 연구합니다.",
+        button: "메일 보내기",
+        panelText: "개인 연락처 보호를 위해 시안에는 개인 메일 주소를 적지 않습니다. 정식 공개 시 JLAB 공식 공용 문의 주소로 연결됩니다."
+      },
+      footer: "© JLAB · 봄날 홈페이지 시안 (외부 추적 코드·개인정보 미포함)"
+    };
+
+    // 텍스트 바인딩
+    document.getElementById("brand-name").textContent = CONTENT.brandName;
+    document.getElementById("hero-eyebrow").textContent = CONTENT.hero.eyebrow;
+
+    const heroTitle = document.getElementById("hero-title");
+    heroTitle.innerHTML = `${CONTENT.hero.titleStart}<br><span class="accent">${CONTENT.hero.titleAccent}</span>`;
+
+    document.getElementById("hero-lead").textContent = CONTENT.hero.lead;
+    document.getElementById("notify-label").textContent = CONTENT.hero.notifyLabel;
+    document.getElementById("notify-submit").textContent = CONTENT.hero.notifySubmit;
+    document.getElementById("notify-consent-text").textContent = CONTENT.hero.consentText;
+    document.getElementById("notify-notice").textContent = CONTENT.hero.notice;
+
+    document.getElementById("why-eyebrow").textContent = CONTENT.why.eyebrow;
+    document.getElementById("why-title").textContent = CONTENT.why.title;
+    document.getElementById("why-desc").textContent = CONTENT.why.desc;
+
+    const valueGrid = document.getElementById("value-grid");
+    CONTENT.why.items.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "value-card";
+      card.innerHTML = `<span class="card-num">${item.num}</span><h3>${item.title}</h3><p>${item.desc}</p>`;
+      valueGrid.appendChild(card);
+    });
+
+    document.getElementById("flow-eyebrow").textContent = CONTENT.flow.eyebrow;
+    document.getElementById("flow-title").textContent = CONTENT.flow.title;
+    document.getElementById("flow-desc").textContent = CONTENT.flow.desc;
+
+    const stepList = document.getElementById("step-list");
+    CONTENT.flow.steps.forEach((step) => {
+      const li = document.createElement("li");
+      li.className = "step-item";
+      li.innerHTML = `<span class="step-badge" aria-hidden="true">${step.num}</span><div><h3>${step.title}</h3><p>${step.desc}</p></div>`;
+      stepList.appendChild(li);
+    });
+
+    document.getElementById("bomi-eyebrow").textContent = CONTENT.bomi.eyebrow;
+    document.getElementById("bomi-title").textContent = CONTENT.bomi.title;
+    document.getElementById("bomi-badge").textContent = CONTENT.bomi.badge;
+    document.getElementById("bomi-sub-title").textContent = CONTENT.bomi.subTitle;
+    document.getElementById("bomi-desc").textContent = CONTENT.bomi.desc;
+    document.getElementById("preview-disclaimer").textContent = CONTENT.bomi.disclaimer;
+
+    const previewGrid = document.getElementById("preview-grid");
+    const modal = document.getElementById("preview-modal");
+    const modalTag = document.getElementById("modal-tag");
+    const modalTitle = document.getElementById("modal-title");
+    const modalList = document.getElementById("modal-list");
+    const modalClose = document.getElementById("modal-close");
+    let lastTrigger = null;
+
+    function openModal(item, triggerEl) {
+      lastTrigger = triggerEl;
+      modalTag.textContent = item.tag;
+      modalTitle.textContent = item.title;
+      modalList.innerHTML = "";
+      item.details.forEach((line) => {
+        const li = document.createElement("li");
+        li.textContent = line;
+        modalList.appendChild(li);
+      });
+      modal.hidden = false;
+      modalClose.focus();
+    }
+
+    function closeModal() {
+      modal.hidden = true;
+      if (lastTrigger) {
+        lastTrigger.focus();
+      }
+    }
+
+    CONTENT.bomi.previews.forEach((item) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "preview-card";
+      btn.innerHTML = `<div><span class="preview-tag">${item.tag}</span><h4>${item.title}</h4><p>${item.summary}</p></div><span class="preview-cta">큰 화면으로 보기 →</span>`;
+      btn.addEventListener("click", () => openModal(item, btn));
+      previewGrid.appendChild(btn);
+    });
+
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.hidden) closeModal();
+    });
+
+    // 큰 글씨 토글
+    const fontToggle = document.getElementById("font-toggle");
+    fontToggle.addEventListener("click", () => {
+      const isLarge = document.documentElement.classList.toggle("text-large");
+      fontToggle.setAttribute("aria-pressed", String(isLarge));
+      fontToggle.textContent = isLarge ? "기본 글씨" : "큰 글씨";
+    });
+
+    // 출시 알림 폼 (정적 시안 검증 + 허니팟 차단)
+    const notifyForm = document.getElementById("notify-form");
+    const emailInput = document.getElementById("notify-email");
+    const consentInput = document.getElementById("notify-consent");
+    const hpInput = document.getElementById("company-website");
+    const statusBox = document.getElementById("notify-status");
+
+    function showStatus(msg, type) {
+      statusBox.textContent = msg;
+      statusBox.className = `form-status form-status--${type}`;
+      statusBox.hidden = false;
+    }
+
+    notifyForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (hpInput.value.trim() !== "") return; // 스팸 봇 차단
+
+      const email = emailInput.value.trim();
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!emailOk) {
+        showStatus(CONTENT.hero.errorEmail, "error");
+        emailInput.focus();
+        return;
+      }
+      if (!consentInput.checked) {
+        showStatus(CONTENT.hero.errorConsent, "error");
+        consentInput.focus();
+        return;
+      }
+
+      showStatus(CONTENT.hero.successMsg, "success");
+      emailInput.value = "";
+      consentInput.checked = false;
+    });
+
+    // JLAB 문의 안내 (개인 메일 미노출)
+    document.getElementById("jlab-title").textContent = CONTENT.jlab.name;
+    document.getElementById("jlab-full").textContent = CONTENT.jlab.full;
+    document.getElementById("jlab-line").textContent = CONTENT.jlab.line;
+    const inquiryBtn = document.getElementById("inquiry-btn");
+    const inquiryPanel = document.getElementById("inquiry-panel");
+    inquiryBtn.textContent = CONTENT.jlab.button;
+    inquiryPanel.textContent = CONTENT.jlab.panelText;
+
+    inquiryBtn.addEventListener("click", () => {
+      const willOpen = inquiryPanel.hidden;
+      inquiryPanel.hidden = !willOpen;
+      inquiryBtn.setAttribute("aria-expanded", String(willOpen));
+    });
+
+    document.getElementById("footer-copy").textContent = CONTENT.footer;
+  </script>
+</body>
+</html>
