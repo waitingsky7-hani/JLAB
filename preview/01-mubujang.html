@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="봄날 — 병원 기록과 복용약을 사진 한 장으로 정리하는 가족 건강 수첩" />
+<link rel="icon" href="data:," />
+<title>봄날 — 병원 기록, 사진 한 장으로</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --ink:#000000;
+    --paper:#ffffff;
+    --mist:#eef5f0;
+    --line:#c9d6cc;
+    --green:#0a5c33;      /* 흰 배경 대비 약 7.9:1 */
+    --green-bright:#35c759;
+    --red:#b3001b;        /* 흰 배경 대비 약 7.4:1 */
+    --muted:#333333;      /* 흰 배경 대비 12.6:1 */
+    --radius:1.25rem;
+    --pad:1.25rem;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html.big{font-size:118.75%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;
+    font-size:1.125rem;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:.375rem}
+  .wrap{width:min(72rem,100% - 2.5rem);margin-inline:auto}
+
+  /* ---------- CI : 봄날 글자 + 빨간 낙관 (항상 함께) ---------- */
+  .ci{display:block;height:auto}
+
+  /* ---------- 상단 바 ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;background:#000000;color:#ffffff;
+    border-bottom:1px solid #000000;
+  }
+  .topbar-in{display:flex;align-items:center;gap:.75rem;min-height:4.25rem;padding-block:.5rem}
+  .brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;min-height:3rem;padding-right:.5rem}
+  .brand .ci{width:2.1rem;flex:none}
+  .brand b{font-size:1.375rem;letter-spacing:-.02em}
+  .brand span{font-size:.9375rem;color:#d8e6dc}
+  .topnav{margin-left:auto;display:flex;align-items:center;gap:.25rem}
+  .topnav a{
+    display:inline-flex;align-items:center;min-height:3rem;padding:.5rem .8rem;
+    text-decoration:none;font-weight:700;font-size:1.0625rem;border-radius:.75rem;
+  }
+  .topnav a:hover{background:#1c2b21}
+  .fontbtn{
+    margin-left:.5rem;min-height:3rem;min-width:3rem;padding:.5rem .9rem;cursor:pointer;
+    background:#ffffff;color:#000000;border:2px solid #ffffff;border-radius:999px;
+    font:inherit;font-weight:800;font-size:1rem;
+  }
+  .fontbtn[aria-pressed="true"]{background:var(--green-bright);border-color:var(--green-bright)}
+
+  /* ---------- 히어로 ---------- */
+  .hero{background:#000000;color:#ffffff;overflow:hidden}
+  .hero-in{
+    display:grid;gap:2.5rem;padding-block:3.5rem 4rem;align-items:center;
+  }
+  .hero .ci{width:min(11rem,44vw);margin-bottom:2rem}
+  .hero h1{
+    margin:0;font-size:clamp(2.5rem,9vw,4.5rem);line-height:1.18;letter-spacing:-.03em;font-weight:850;
+  }
+  .hero h1 .hl{color:var(--green-bright)}
+  .hero .lead{margin:1.5rem 0 0;font-size:1.375rem;line-height:1.65;color:#eef5f0;max-width:34rem}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.875rem;margin-top:2.25rem}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    min-height:3.75rem;padding:.875rem 1.75rem;border-radius:999px;
+    font-size:1.1875rem;font-weight:800;text-decoration:none;border:2px solid transparent;
+  }
+  .btn-primary{background:var(--green-bright);color:#000000}
+  .btn-ghost{background:transparent;color:#ffffff;border-color:#ffffff}
+  .btn-dark{background:#000000;color:#ffffff}
+  .hero-note{margin:1.25rem 0 0;font-size:1.0625rem;color:#cfe3d4}
+
+  /* 폰 예시 화면 */
+  .phone{
+    width:min(22.5rem,100%);margin-inline:auto;background:#ffffff;color:#000000;
+    border-radius:2.25rem;padding:.875rem;box-shadow:0 1.5rem 3rem rgba(53,199,89,.22);
+  }
+  .phone-screen{background:var(--mist);border-radius:1.625rem;padding:1.25rem 1.125rem 1.375rem;min-height:30rem}
+  .phone-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+  .phone-head b{font-size:1.375rem;letter-spacing:-.02em}
+  .example-tag{
+    flex:none;background:#000000;color:#ffffff;font-size:.875rem;font-weight:800;
+    padding:.25rem .625rem;border-radius:999px;
+  }
+  .phone-sub{margin:.25rem 0 1.125rem;color:var(--muted);font-size:1rem}
+  .record{background:#ffffff;border:1px solid var(--line);border-radius:1rem;padding:1rem 1.125rem;margin-bottom:.75rem}
+  .record .when{font-size:.9375rem;font-weight:800;color:var(--green)}
+  .record h3{margin:.125rem 0 .25rem;font-size:1.25rem;line-height:1.4}
+  .record p{margin:0;color:var(--muted);font-size:1.0625rem}
+  .pill-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.625rem}
+  .pill{background:var(--mist);border:1px solid var(--line);border-radius:999px;padding:.25rem .75rem;font-size:.9375rem;font-weight:700}
+  .pill.warn{background:#fff1f2;border-color:#f3b8c0;color:var(--red)}
+  .phone-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:1rem}
+  .phone-tabs button{
+    min-height:3.25rem;padding:.5rem .25rem;cursor:pointer;border-radius:.875rem;
+    border:2px solid #000000;background:#ffffff;color:#000000;
+    font:inherit;font-size:1.0625rem;font-weight:800;
+  }
+  .phone-tabs button[aria-selected="true"]{background:#000000;color:#ffffff}
+  .tab-panel[hidden]{display:none}
+
+  /* ---------- 섹션 공통 ---------- */
+  section{padding-block:4.5rem}
+  .sec-label{margin:0 0 .75rem;font-weight:850;color:var(--green);font-size:1.125rem}
+  h2{margin:0;font-size:clamp(2rem,6.5vw,3rem);line-height:1.28;letter-spacing:-.025em;font-weight:850}
+  .sec-lead{margin:1.125rem 0 0;font-size:1.25rem;color:var(--muted);max-width:42rem}
+  .tint{background:var(--mist)}
+
+  /* 문제 공감 */
+  .pain-list{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;gap:0}
+  .pain-list li{
+    display:grid;grid-template-columns:auto 1fr;gap:1.125rem;align-items:start;
+    padding-block:1.375rem;border-top:2px solid var(--ink);
+  }
+  .pain-list li:last-child{border-bottom:2px solid var(--ink)}
+  .pain-list .no{font-size:1.5rem;font-weight:850;color:var(--red);line-height:1.4;min-width:2.25rem}
+  .pain-list b{display:block;font-size:1.375rem;line-height:1.45}
+  .pain-list p{margin:.25rem 0 0;color:var(--muted);font-size:1.125rem}
+
+  /* 사용법 3단계 */
+  .steps{list-style:none;counter-reset:step;margin:2.75rem 0 0;padding:0;display:grid;gap:1.25rem}
+  .steps li{background:#ffffff;border:2px solid var(--ink);border-radius:var(--radius);padding:1.75rem}
+  .steps .step-no{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:3rem;height:3rem;border-radius:50%;background:#000000;color:#ffffff;
+    font-size:1.375rem;font-weight:850;margin-bottom:1rem;
+  }
+  .steps h3{margin:0 0 .5rem;font-size:1.5rem;line-height:1.4}
+  .steps p{margin:0;color:var(--muted);font-size:1.125rem}
+  .steps .say{
+    margin-top:1rem;background:var(--mist);border-radius:.875rem;padding:.875rem 1rem;
+    font-weight:700;color:var(--ink);
+  }
+
+  /* 핵심 기능 */
+  .features{margin-top:2.75rem;display:grid;gap:0}
+  .feature{
+    display:grid;gap:.375rem;padding-block:1.75rem;border-top:2px solid var(--line);
+  }
+  .feature:last-child{border-bottom:2px solid var(--line)}
+  .feature h3{margin:0;font-size:1.625rem;line-height:1.4;letter-spacing:-.02em}
+  .feature h3 .dot{color:var(--green)}
+  .feature p{margin:0;color:var(--muted);font-size:1.1875rem;max-width:44rem}
+
+  /* 누구에게 */
+  .who{display:grid;gap:1.25rem;margin-top:2.75rem}
+  .who article{border-radius:var(--radius);padding:2rem 1.75rem}
+  .who .for-self{background:#000000;color:#ffffff}
+  .who .for-family{background:#ffffff;border:2px solid var(--ink)}
+  .who h3{margin:0 0 .75rem;font-size:1.625rem;line-height:1.4}
+  .who p{margin:0;font-size:1.1875rem}
+  .who .for-self p{color:#eef5f0}
+  .who .for-family p{color:var(--muted)}
+  .who ul{margin:1.25rem 0 0;padding-left:1.375rem;font-size:1.125rem}
+  .who li{margin-bottom:.5rem}
+  .who .for-self li::marker{color:var(--green-bright)}
+  .who .for-family li::marker{color:var(--green)}
+
+  /* 약속 */
+  .promise{background:#000000;color:#ffffff}
+  .promise .sec-label{color:var(--green-bright)}
+  .promise .sec-lead{color:#eef5f0}
+  .promise-list{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;gap:1.25rem}
+  .promise-list li{
+    border:2px solid #3d5546;border-radius:var(--radius);padding:1.5rem 1.75rem;font-size:1.1875rem;
+  }
+  .promise-list b{display:block;font-size:1.375rem;margin-bottom:.375rem}
+  .promise-list span{color:#d8e6dc}
+
+  /* FAQ */
+  .faq{margin-top:2.5rem;display:grid;gap:.875rem}
+  .faq details{border:2px solid var(--ink);border-radius:var(--radius);background:#ffffff}
+  .faq summary{
+    cursor:pointer;list-style:none;min-height:3.75rem;
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:1rem 1.5rem;font-size:1.25rem;font-weight:800;line-height:1.5;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:1.75rem;font-weight:850;color:var(--green);flex:none;line-height:1}
+  .faq details[open] summary::after{content:"−"}
+  .faq .answer{padding:0 1.5rem 1.5rem;color:var(--muted);font-size:1.125rem}
+  .faq .answer p{margin:0}
+
+  /* 마무리 */
+  .closing{text-align:center}
+  .closing .ci-wrap{display:inline-block;background:#000000;border-radius:1.25rem;padding:1.5rem 1.75rem;margin-bottom:2rem}
+  .closing .ci{width:7rem}
+  .closing h2{max-width:38rem;margin-inline:auto}
+  .closing .sec-lead{margin-inline:auto}
+  .closing .btn{margin-top:2.25rem}
+
+  /* 푸터 : JLAB 한 줄 */
+  footer{background:#000000;color:#ffffff;padding-block:2.5rem 3rem}
+  .foot-in{display:grid;gap:1rem}
+  .foot-brand{display:flex;align-items:center;gap:.875rem}
+  .foot-brand .ci{width:2.1rem;flex:none}
+  .foot-brand b{font-size:1.25rem}
+  footer p{margin:0;color:#d8e6dc;font-size:1.0625rem}
+  footer .jlab{color:#ffffff;font-weight:700}
+
+  @media (min-width:56rem){
+    .hero-in{grid-template-columns:1.15fr .85fr;padding-block:5rem 5.5rem}
+    .steps{grid-template-columns:repeat(3,1fr)}
+    .who{grid-template-columns:1fr 1fr}
+    .promise-list{grid-template-columns:repeat(3,1fr)}
+    .feature{grid-template-columns:20rem 1fr;gap:2rem;align-items:start}
+  }
+  @media (max-width:35rem){
+    .brand span{display:none}
+    .topnav a{padding-inline:.5rem;font-size:1rem}
+    .topnav a:nth-child(2){display:none}
+    section{padding-block:3.5rem}
+    .btn{width:100%}
+    .hero-cta .btn{flex:1 1 100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="봄날 처음으로">
+      <img class="ci" src="assets/bomnal-ci.png" alt="" aria-hidden="true" />
+      <b>봄날</b><span>가족 건강 수첩</span>
+    </a>
+    <nav class="topnav" aria-label="페이지 안내">
+      <a href="#how">사용법</a>
+      <a href="#features">기능</a>
+      <a href="#faq">질문</a>
+      <button type="button" class="fontbtn" id="fontToggle" aria-pressed="false">글씨 크게</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 히어로 -->
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <img class="ci" src="assets/bomnal-ci.png" alt="봄날 로고" />
+        <h1>병원 기록,<br /><span class="hl">사진 한 장</span>으로<br />정리해요.</h1>
+        <p class="lead">
+          진료 접수증, 처방전, 검사 결과지를 찍어 올리면
+          병원별로 차곡차곡 정리해 드립니다.
+          복잡한 입력은 없습니다. 사진만 찍으면 됩니다.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#how">어떻게 쓰는지 보기</a>
+          <a class="btn btn-ghost" href="#features">핵심 기능 보기</a>
+        </div>
+        <p class="hero-note">봄날은 지금 출시를 준비하고 있습니다.</p>
+      </div>
+
+      <!-- 예시 화면 -->
+      <div class="phone" aria-label="봄날 예시 화면">
+        <div class="phone-screen">
+          <div class="phone-head">
+            <b id="phoneTitle">병원 기록</b>
+            <span class="example-tag">예시 화면</span>
+          </div>
+          <p class="phone-sub" id="phoneSub">병원별로 나눠서 보여 드려요.</p>
+
+          <div class="tab-panel" id="panel-records" role="tabpanel">
+            <div class="record">
+              <span class="when">최근 진료 · 예시</span>
+              <h3>내과 정기 진료</h3>
+              <p>혈압과 혈당 수치를 확인했어요.</p>
+              <div class="pill-row">
+                <span class="pill">혈압 128/82</span>
+                <span class="pill">다음 예약 안내 포함</span>
+              </div>
+            </div>
+            <div class="record">
+              <span class="when">검사 결과 · 예시</span>
+              <h3>혈액 검사 결과지</h3>
+              <p>사진으로 올린 결과지가 기록으로 정리됐어요.</p>
+              <div class="pill-row">
+                <span class="pill">원본 사진 보관</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-meds" role="tabpanel" hidden>
+            <div class="record">
+              <span class="when">아침 약 · 예시</span>
+              <h3>아침 식후 복용</h3>
+              <p>처방전 사진에서 약 이름과 복용 시간을 정리했어요.</p>
+              <div class="pill-row">
+                <span class="pill">식후 30분</span>
+                <span class="pill">30일분</span>
+              </div>
+            </div>
+            <div class="record">
+              <span class="when">저녁 약 · 예시</span>
+              <h3>저녁 식후 복용</h3>
+              <p>먹을 시간이 되면 알려 드려요.</p>
+              <div class="pill-row">
+                <span class="pill warn">오늘 저녁 아직 안 드셨어요</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-summary" role="tabpanel" hidden>
+            <div class="record">
+              <span class="when">진료 전 한 장 · 예시</span>
+              <h3>의사 선생님께 보여 드릴 요약</h3>
+              <p>최근 진료, 복용 중인 약, 검사 수치를 한 장으로 모았어요.</p>
+              <div class="pill-row">
+                <span class="pill">최근 진료 3건</span>
+                <span class="pill">복용약 목록</span>
+                <span class="pill">궁금한 점 메모</span>
+              </div>
+            </div>
+            <div class="record">
+              <span class="when">가족 공유 · 예시</span>
+              <h3>가족도 함께 봐요</h3>
+              <p>초대한 가족만 같은 기록을 볼 수 있어요.</p>
+            </div>
+          </div>
+
+          <div class="phone-tabs" role="tablist" aria-label="예시 화면 바꾸기">
+            <button type="button" role="tab" aria-selected="true" data-panel="panel-records" data-title="병원 기록" data-sub="병원별로 나눠서 보여 드려요.">기록</button>
+            <button type="button" role="tab" aria-selected="false" data-panel="panel-meds" data-title="복용약" data-sub="언제, 어떤 약을 드시는지 한눈에 봐요.">복용약</button>
+            <button type="button" role="tab" aria-selected="false" data-panel="panel-summary" data-title="한 장 요약" data-sub="진료 전에 보여 드릴 한 장을 만들어요.">한 장 요약</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 문제 공감 -->
+  <section aria-labelledby="pain-title">
+    <div class="wrap">
+      <p class="sec-label">이런 적, 있으셨죠?</p>
+      <h2 id="pain-title">종이는 쌓이는데,<br />찾을 때는 없어요.</h2>
+      <ul class="pain-list">
+        <li>
+          <span class="no" aria-hidden="true">1</span>
+          <div>
+            <b>어느 병원에서 무슨 진료를 받았는지 헷갈려요</b>
+            <p>병원마다 접수증과 결과지가 따로 쌓여, 지난 진료 내용을 찾기 어렵습니다.</p>
+          </div>
+        </li>
+        <li>
+          <span class="no" aria-hidden="true">2</span>
+          <div>
+            <b>약 봉투가 여러 개라 복용 시간이 뒤섞여요</b>
+            <p>아침 약과 저녁 약, 식전과 식후가 헷갈리면 약을 거르거나 겹쳐 드시기 쉽습니다.</p>
+          </div>
+        </li>
+        <li>
+          <span class="no" aria-hidden="true">3</span>
+          <div>
+            <b>진료실에서는 물어볼 말을 잊어버려요</b>
+            <p>짧은 진료 시간에 지난 기록과 궁금한 점을 한 번에 보여 드리기 어렵습니다.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 사용법 -->
+  <section class="tint" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="sec-label">사용법</p>
+      <h2 id="how-title">찍고, 확인하고,<br />그대로 보여 드리면 끝.</h2>
+      <p class="sec-lead">글자를 일일이 입력하지 않아도 됩니다. 세 단계면 기록이 정리됩니다.</p>
+      <ol class="steps">
+        <li>
+          <span class="step-no" aria-hidden="true">1</span>
+          <h3>사진을 찍어요</h3>
+          <p>진료 접수증, 처방전, 약 봉투, 검사 결과지를 그대로 찍어 올려 주세요.</p>
+          <p class="say">“환자 기록에 관한 사진만 올려 주세요.”</p>
+        </li>
+        <li>
+          <span class="step-no" aria-hidden="true">2</span>
+          <h3>봄날이 정리해요</h3>
+          <p>병원, 진료 날짜, 복용약을 읽어 병원별 기록으로 나눠 정리합니다. 확실하지 않은 내용은 임의로 채우지 않고 먼저 여쭤봅니다.</p>
+          <p class="say">“이 접수증, 어느 병원 기록으로 넣을까요?”</p>
+        </li>
+        <li>
+          <span class="step-no" aria-hidden="true">3</span>
+          <h3>한 장으로 보여 드려요</h3>
+          <p>다음 진료 전에 최근 기록과 복용약을 한 장으로 모아, 의사 선생님과 가족에게 그대로 보여 드릴 수 있습니다.</p>
+          <p class="say">“최근 진료와 복용약을 한 장으로 모았어요.”</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 핵심 기능 -->
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <p class="sec-label">핵심 기능</p>
+      <h2 id="features-title">꼭 필요한 것만,<br />크고 또렷하게.</h2>
+      <div class="features">
+        <article class="feature">
+          <h3>병원별 기록<span class="dot">.</span></h3>
+          <p>다니시는 병원마다 기록을 나눠 보관합니다. 어느 병원에서 언제 어떤 진료를 받았는지, 큰 글씨로 바로 확인할 수 있습니다.</p>
+        </article>
+        <article class="feature">
+          <h3>복용약 정리<span class="dot">.</span></h3>
+          <p>처방전과 약 봉투 사진에서 약 이름과 복용 시간을 정리합니다. 아침·저녁, 식전·식후를 헷갈리지 않게 보여 드립니다.</p>
+        </article>
+        <article class="feature">
+          <h3>진료 전 한 장 요약<span class="dot">.</span></h3>
+          <p>최근 진료 내용, 검사 수치, 복용 중인 약을 한 장으로 모읍니다. 진료실에서 꺼내 보여 드리기만 하면 됩니다.</p>
+        </article>
+        <article class="feature">
+          <h3>예약·복약 알림<span class="dot">.</span></h3>
+          <p>다음 진료 예약일과 약 드실 시간을 놓치지 않도록 알려 드립니다. 예약 확정 전화는 가족이 직접 하실 수 있게 날짜를 또렷이 보여 드립니다.</p>
+        </article>
+        <article class="feature">
+          <h3>가족과 함께 보기<span class="dot">.</span></h3>
+          <p>초대한 가족만 같은 기록을 볼 수 있습니다. 멀리 사는 자녀도 부모님의 진료와 복용 상황을 함께 챙길 수 있습니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 누구에게 -->
+  <section class="tint" aria-labelledby="who-title">
+    <div class="wrap">
+      <p class="sec-label">누구에게 좋을까요?</p>
+      <h2 id="who-title">본인에게도,<br />챙기는 가족에게도.</h2>
+      <div class="who">
+        <article class="for-self">
+          <h3>병원을 다니시는 분</h3>
+          <p>작은 글씨와 복잡한 메뉴 없이, 사진 한 장으로 기록이 쌓입니다.</p>
+          <ul>
+            <li>큰 글씨, 강한 대비로 또렷하게</li>
+            <li>입력 대신 사진 촬영으로 끝</li>
+            <li>진료실에서 한 장으로 보여 드리기</li>
+          </ul>
+        </article>
+        <article class="for-family">
+          <h3>부모님을 챙기는 가족</h3>
+          <p>어느 병원에 언제 가셨는지, 약은 잘 드시는지 함께 확인할 수 있습니다.</p>
+          <ul>
+            <li>병원별 진료 이력을 한눈에</li>
+            <li>복용약과 예약일을 함께 확인</li>
+            <li>초대한 가족만 볼 수 있는 기록</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 약속 -->
+  <section class="promise" aria-labelledby="promise-title">
+    <div class="wrap">
+      <p class="sec-label">봄날의 약속</p>
+      <h2 id="promise-title">모르는 것은,<br />모른다고 말씀드립니다.</h2>
+      <p class="sec-lead">건강 기록은 정확해야 합니다. 그래서 봄날은 세 가지를 지킵니다.</p>
+      <ul class="promise-list">
+        <li>
+          <b>확실한 것만 기록해요</b>
+          <span>사진에서 확실히 읽힌 내용만 넣고, 흐릿하거나 애매한 부분은 먼저 여쭤봅니다.</span>
+        </li>
+        <li>
+          <b>출처를 지어내지 않아요</b>
+          <span>기록에 없는 내용을 있는 것처럼 만들지 않습니다. 원본 사진도 함께 보관합니다.</span>
+        </li>
+        <li>
+          <b>진단은 하지 않아요</b>
+          <span>봄날은 기록을 정리하는 수첩입니다. 의학적 판단은 담당 의사·약사와 확인해 주세요.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <p class="sec-label">자주 묻는 질문</p>
+      <h2 id="faq-title">궁금한 점을<br />먼저 답해 드려요.</h2>
+      <div class="faq">
+        <details>
+          <summary>어떤 사진을 올리면 되나요?</summary>
+          <div class="answer"><p>진료 접수증, 처방전, 약 봉투, 검사 결과지처럼 병원 기록에 관한 사진이면 됩니다. 병원과 관계없는 사진은 기록에 넣지 않습니다.</p></div>
+        </details>
+        <details>
+          <summary>사진이 흐릿하면 어떻게 되나요?</summary>
+          <div class="answer"><p>잘 읽힌 부분만 정리하고, 읽히지 않은 부분은 안내해 드립니다. 확실하지 않은 내용은 임의로 채우지 않으니, 다시 찍어 올려 주시면 됩니다.</p></div>
+        </details>
+        <details>
+          <summary>글씨가 작아서 보기 어려우면요?</summary>
+          <div class="answer"><p>봄날은 처음부터 큰 글씨와 강한 대비로 만들었습니다. 이 페이지 맨 위의 “글씨 크게” 버튼처럼, 글씨 크기를 키우는 설정도 준비하고 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>가족이 함께 볼 수 있나요?</summary>
+          <div class="answer"><p>네. 초대한 가족만 같은 기록을 볼 수 있도록 준비하고 있습니다. 초대받지 않은 사람은 기록을 볼 수 없습니다.</p></div>
+        </details>
+        <details>
+          <summary>지금 바로 사용할 수 있나요?</summary>
+          <div class="answer"><p>봄날은 지금 출시를 준비하고 있습니다. 준비가 끝나면 이 페이지에서 가장 먼저 알려 드리겠습니다.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 마무리 -->
+  <section class="tint closing" aria-labelledby="closing-title">
+    <div class="wrap">
+      <span class="ci-wrap"><img class="ci" src="assets/bomnal-ci.png" alt="봄날 로고" /></span>
+      <h2 id="closing-title">기록이 정리되면,<br />마음이 놓입니다.</h2>
+      <p class="sec-lead">봄날은 병원 기록과 복용약을 사진 한 장으로 정리하는 가족 건강 수첩입니다. 출시 준비가 끝나면 이 페이지에서 알려 드리겠습니다.</p>
+      <a class="btn btn-dark" href="#how">사용법 다시 보기</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <img class="ci" src="assets/bomnal-ci.png" alt="" aria-hidden="true" />
+      <b>봄날</b>
+    </div>
+    <p class="jlab">JLAB — 가족의 건강 기록을 더 쉽게 정리하는 서비스를 만듭니다.</p>
+    <p>이 페이지의 화면은 이해를 돕기 위한 예시이며, 실제 기록이 아닙니다.</p>
+  </div>
+</footer>
+
+<script>
+  // 글씨 크게 보기 토글
+  var fontToggle = document.getElementById('fontToggle');
+  fontToggle.addEventListener('click', function () {
+    var on = document.documentElement.classList.toggle('big');
+    fontToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+    fontToggle.textContent = on ? '글씨 보통' : '글씨 크게';
+  });
+
+  // 예시 화면 탭
+  var tabs = document.querySelectorAll('.phone-tabs [role="tab"]');
+  var phoneTitle = document.getElementById('phoneTitle');
+  var phoneSub = document.getElementById('phoneSub');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', 'false'); });
+      tab.setAttribute('aria-selected', 'true');
+      document.querySelectorAll('.tab-panel').forEach(function (panel) {
+        panel.hidden = panel.id !== tab.getAttribute('data-panel');
+      });
+      phoneTitle.textContent = tab.getAttribute('data-title');
+      phoneSub.textContent = tab.getAttribute('data-sub');
+    });
+  });
+</script>
+</body>
+</html>

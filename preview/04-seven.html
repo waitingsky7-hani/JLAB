@@ -1,0 +1,1367 @@
+<!--
+봄날 홈페이지 시안 디자인 방향 (3줄 요약)
+1. 순수 #000000 블랙 섹션과 고대비 밝은 종이색 섹션을 번갈아 배치해 브랜드의 차분한 무게감을 살리면서, 어르신과 저시력자도 편안히 읽을 수 있는 명도 대비(4.5:1 이상)를 확보했습니다.
+2. '봄날' 글자와 빨간 낙관 완성형 조합, clamp() 기반의 넉넉한 한글 타이포그래피, 충분한 여백을 390px 모바일 우선 구조에 담아 모바일과 데스크톱 모두 또렷하게 읽히도록 했습니다.
+3. 절제된 cubic-bezier(0.16, 1, 0.3, 1) 스크롤 등장, 실제로 동작하는 '큰 글씨' 전환, 인라인 SVG '봄이' 일러스트만 사용해 따뜻하고 빠르며 오프라인에서도 완전히 독립 동작하도록 구성했습니다.
+-->
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>봄날 — 기억에 맡기지 마세요, 봄날에 남기세요.</title>
+  <style>
+    /* ============================================================
+       봄날 (Bomnal) — Standalone Editorial Homepage Prototype
+       Pure #000000 Black + High-Contrast Light Surfaces (WCAG >= 4.5:1)
+       Mobile 390px-first · Zero External Dependencies
+       ============================================================ */
+
+    :root {
+      --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      --font-serif: "AppleMyungjo", "NanumMyeongjo", "Batang", Georgia, serif;
+
+      /* Core Surfaces */
+      --black: #000000;
+      --white: #FFFFFF;
+      --paper: #F7F8F7;
+      --paper-alt: #EFF2F0;
+
+      /* Text on Dark (#000000) */
+      --on-dark: #FFFFFF;
+      --on-dark-muted: #C8D0CC;      /* > 12:1 on #000000 */
+      --on-dark-accent: #35C759;     /* ~9.0:1 on #000000 */
+      --on-dark-line: #242926;
+
+      /* Text on Light (#FFFFFF / #F7F8F7) */
+      --ink: #191F28;                /* ~16.5:1 on #FFFFFF */
+      --ink-muted: #4B5563;          /* ~7.5:1 on #FFFFFF */
+      --green-deep: #0F5B2E;         /* ~8.3:1 on #FFFFFF */
+      --green-tint: #E7F3EC;
+      --line-light: #DCE2DE;
+
+      /* Brand Seal (always paired with 봄날 wordmark) */
+      --seal-red: #B82A24;           /* ~5.8:1 with #FFFFFF */
+      --seal-red-border: #8F1E19;
+
+      /* Motion & Scale */
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --font-scale: 1;
+      --container-max: 1080px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+    }
+
+    html.text-lg {
+      --font-scale: 1.12;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      background: var(--black);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--black);
+      color: var(--on-dark);
+      font-size: calc(clamp(16px, 4.1vw, 17px) * var(--font-scale));
+      line-height: 1.65;
+      letter-spacing: -0.015em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, p, ul, ol, figure, blockquote {
+      margin: 0;
+    }
+
+    ul, ol {
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--on-dark-accent);
+      outline-offset: 3px;
+    }
+
+    .light-section :focus-visible {
+      outline-color: var(--green-deep);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding-left: clamp(20px, 5.5vw, 48px);
+      padding-right: clamp(20px, 5.5vw, 48px);
+    }
+
+    /* ── Completed CI Lockup: 봄날 wordmark + red square seal stamp ── */
+    .ci-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      line-height: 1;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .ci-wordmark {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.04em;
+      color: var(--on-dark);
+    }
+
+    .ci-lockup--on-light .ci-wordmark {
+      color: var(--ink);
+    }
+
+    .ci-seal {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      background: var(--seal-red);
+      border: 1.5px solid var(--seal-red-border);
+      color: #FFFFFF;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 9px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-align: center;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+    }
+
+    .ci-lockup--hero .ci-wordmark {
+      font-size: clamp(26px, 6.8vw, 32px);
+    }
+
+    .ci-lockup--hero .ci-seal {
+      width: clamp(28px, 7.2vw, 34px);
+      height: clamp(28px, 7.2vw, 34px);
+    }
+
+    .ci-lockup--hero .ci-seal svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ── Header ── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--on-dark-line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+    }
+
+    .header-nav {
+      display: none;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .header-nav a {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--on-dark-muted);
+      transition: color 0.25s var(--ease-out-expo);
+      white-space: nowrap;
+    }
+
+    .header-nav a:hover,
+    .header-nav a:focus-visible {
+      color: var(--on-dark);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .size-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid #3A423E;
+      background: var(--black);
+      color: var(--on-dark);
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: border-color 0.25s var(--ease-out-expo), background-color 0.25s var(--ease-out-expo);
+    }
+
+    .size-toggle:hover {
+      border-color: var(--on-dark-accent);
+    }
+
+    .size-toggle[aria-pressed="true"] {
+      background: var(--on-dark-accent);
+      color: #000000;
+      border-color: var(--on-dark-accent);
+    }
+
+    /* ── Reveal Motion ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition:
+        opacity 0.78s var(--ease-out-expo),
+        transform 0.78s var(--ease-out-expo);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ── Section Shared ── */
+    .dark-section {
+      background: var(--black);
+      color: var(--on-dark);
+    }
+
+    .light-section {
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .paper-section {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .section-pad {
+      padding-top: clamp(68px, 12vw, 120px);
+      padding-bottom: clamp(68px, 12vw, 120px);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: calc(13.5px * var(--font-scale));
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+
+    .dark-section .eyebrow {
+      color: var(--on-dark-accent);
+    }
+
+    .light-section .eyebrow,
+    .paper-section .eyebrow {
+      color: var(--green-deep);
+    }
+
+    .section-title {
+      font-size: calc(clamp(28px, 7.2vw, 44px) * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.03em;
+    }
+
+    .section-lead {
+      margin-top: 16px;
+      font-size: calc(clamp(16.5px, 4.3vw, 19px) * var(--font-scale));
+      line-height: 1.7;
+      max-width: 62ch;
+    }
+
+    .dark-section .section-lead {
+      color: var(--on-dark-muted);
+    }
+
+    .light-section .section-lead,
+    .paper-section .section-lead {
+      color: var(--ink-muted);
+    }
+
+    /* ── Hero Section (Pure #000000) ── */
+    .hero {
+      position: relative;
+      background: var(--black);
+      padding-top: clamp(56px, 12vw, 112px);
+      padding-bottom: clamp(68px, 13vw, 124px);
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: -12%;
+      right: -18%;
+      width: min(560px, 110vw);
+      height: min(560px, 110vw);
+      background: radial-gradient(circle, rgba(53, 199, 89, 0.14) 0%, rgba(0, 0, 0, 0) 68%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      gap: clamp(36px, 8vw, 64px);
+      align-items: center;
+    }
+
+    .hero-copy {
+      max-width: 640px;
+    }
+
+    .hero-brand-line {
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-size: calc(clamp(34px, 9.1vw, 62px) * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.035em;
+      color: var(--on-dark);
+    }
+
+    .hero-title .accent {
+      color: var(--on-dark-accent);
+    }
+
+    .hero-sub {
+      margin-top: 22px;
+      font-size: calc(clamp(17px, 4.4vw, 20px) * var(--font-scale));
+      line-height: 1.72;
+      color: var(--on-dark-muted);
+      max-width: 44ch;
+    }
+
+    .hero-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 28px;
+      font-size: calc(15px * var(--font-scale));
+      font-weight: 700;
+      color: var(--on-dark);
+    }
+
+    .hero-keywords .dot {
+      color: var(--on-dark-accent);
+      font-weight: 800;
+    }
+
+    .hero-cta-row {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .scroll-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 24px;
+      border-radius: 999px;
+      background: var(--on-dark-accent);
+      color: #000000;
+      font-size: calc(16px * var(--font-scale));
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      transition: transform 0.25s var(--ease-out-expo), opacity 0.25s var(--ease-out-expo);
+    }
+
+    .scroll-link:hover {
+      transform: translateY(-2px);
+    }
+
+    .scroll-link--ghost {
+      background: var(--black);
+      color: var(--on-dark);
+      border: 1.5px solid #4A544E;
+    }
+
+    .scroll-link--ghost:hover {
+      border-color: var(--on-dark);
+    }
+
+    /* Editorial Hero Visual Panel */
+    .hero-emblem {
+      border: 1px solid var(--on-dark-line);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 6vw, 36px);
+      background: var(--black);
+    }
+
+    .hero-emblem-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: calc(13px * var(--font-scale));
+      color: var(--on-dark-muted);
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--on-dark-line);
+    }
+
+    .hero-emblem-caption .badge-live {
+      color: var(--on-dark-accent);
+      font-weight: 700;
+    }
+
+    .hero-visual-row {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--on-dark-line);
+    }
+
+    .hero-visual-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .hero-visual-index {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--on-dark-accent);
+      padding-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-visual-text strong {
+      display: block;
+      font-size: calc(17px * var(--font-scale));
+      font-weight: 700;
+      color: var(--on-dark);
+      margin-bottom: 4px;
+    }
+
+    .hero-visual-text span {
+      font-size: calc(14.5px * var(--font-scale));
+      color: var(--on-dark-muted);
+      line-height: 1.55;
+    }
+
+    /* ── Section 2: 3 Core Values (남기기 · 잇기 · 되살리기) ── */
+    .values-grid {
+      display: grid;
+      gap: 18px;
+      margin-top: clamp(34px, 7vw, 52px);
+    }
+
+    .value-card {
+      background: var(--paper);
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius-lg);
+      padding: clamp(26px, 6vw, 36px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.35s var(--ease-out-expo), border-color 0.35s var(--ease-out-expo);
+    }
+
+    .value-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--green-deep);
+    }
+
+    .value-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .value-num {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--green-deep);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.06em;
+    }
+
+    .value-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--green-tint);
+      color: var(--green-deep);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .value-name {
+      font-size: calc(clamp(24px, 5.8vw, 28px) * var(--font-scale));
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.025em;
+    }
+
+    .value-desc {
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+
+    .value-note {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-light);
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 700;
+      color: var(--green-deep);
+    }
+
+    /* ── Section 3: Record Flow (3 Clear Steps on Pure #000000) ── */
+    .flow-header-row {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .flow-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .flow-tab {
+      min-height: 48px;
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1px solid #353D38;
+      background: var(--black);
+      color: var(--on-dark-muted);
+      font-size: calc(14.5px * var(--font-scale));
+      font-weight: 700;
+      text-align: center;
+      transition:
+        background-color 0.25s var(--ease-out-expo),
+        color 0.25s var(--ease-out-expo),
+        border-color 0.25s var(--ease-out-expo);
+    }
+
+    .flow-tab[aria-selected="true"] {
+      background: var(--on-dark-accent);
+      color: #000000;
+      border-color: var(--on-dark-accent);
+    }
+
+    .flow-steps {
+      display: grid;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .flow-step {
+      border: 1px solid var(--on-dark-line);
+      border-radius: var(--radius-lg);
+      padding: clamp(22px, 5.5vw, 32px);
+      background: var(--black);
+      transition: border-color 0.3s var(--ease-out-expo), transform 0.3s var(--ease-out-expo);
+    }
+
+    .flow-step.is-active {
+      border-color: var(--on-dark-accent);
+    }
+
+    .flow-step-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .flow-step-badge {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--on-dark-accent);
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .flow-step-title {
+      font-size: calc(clamp(20px, 5vw, 24px) * var(--font-scale));
+      font-weight: 800;
+      color: var(--on-dark);
+      letter-spacing: -0.02em;
+    }
+
+    .flow-step-body {
+      font-size: calc(15.5px * var(--font-scale));
+      line-height: 1.7;
+      color: var(--on-dark-muted);
+    }
+
+    .flow-step-example {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px dashed #3A443E;
+      font-size: calc(14px * var(--font-scale));
+      color: var(--on-dark);
+      line-height: 1.6;
+    }
+
+    .flow-step-example .ex-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--on-dark-accent);
+      margin-bottom: 4px;
+    }
+
+    /* ── Section 4: Static Preview of "다음 진료 한 장 요약" ── */
+    .summary-layout {
+      display: grid;
+      gap: clamp(32px, 7vw, 56px);
+      align-items: start;
+    }
+
+    .summary-mockup {
+      background: var(--white);
+      border: 1.5px solid #C8D1CC;
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 6vw, 38px);
+      box-shadow: 0 20px 44px rgba(15, 25, 20, 0.07);
+    }
+
+    .mockup-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .mockup-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: var(--green-tint);
+      color: var(--green-deep);
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .mockup-disclaimer {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .mockup-title {
+      font-size: calc(clamp(22px, 5.4vw, 26px) * var(--font-scale));
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.025em;
+    }
+
+    .mockup-meta {
+      margin-top: 6px;
+      font-size: calc(14.5px * var(--font-scale));
+      color: var(--ink-muted);
+    }
+
+    .mockup-block {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line-light);
+    }
+
+    .mockup-block-title {
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 800;
+      color: var(--green-deep);
+      margin-bottom: 10px;
+    }
+
+    .mockup-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .mockup-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: calc(15.5px * var(--font-scale));
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .mockup-list .bullet {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green-deep);
+      flex-shrink: 0;
+      transform: translateY(-2px);
+    }
+
+    .mockup-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .metric-box {
+      background: var(--paper);
+      border: 1px solid var(--line-light);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .metric-box .label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .metric-box .val {
+      margin-top: 4px;
+      font-size: calc(19px * var(--font-scale));
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── Section 5: 봄이 Mascot Card ── */
+    .bomi-card {
+      display: grid;
+      gap: clamp(28px, 6vw, 48px);
+      align-items: center;
+      background: var(--white);
+      border: 1px solid var(--line-light);
+      border-radius: 28px;
+      padding: clamp(28px, 6.5vw, 48px);
+    }
+
+    .bomi-art {
+      display: grid;
+      place-items: center;
+      background: var(--paper-alt);
+      border: 1px solid var(--line-light);
+      border-radius: 22px;
+      padding: 28px 20px;
+      aspect-ratio: 4 / 3;
+    }
+
+    .bomi-art svg {
+      width: min(210px, 100%);
+      height: auto;
+      display: block;
+    }
+
+    .bomi-tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--green-deep);
+      margin-bottom: 10px;
+    }
+
+    .bomi-title {
+      font-size: calc(clamp(24px, 6vw, 34px) * var(--font-scale));
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.28;
+      letter-spacing: -0.025em;
+    }
+
+    .bomi-desc {
+      margin-top: 14px;
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.72;
+      color: var(--ink-muted);
+    }
+
+    .bomi-note {
+      margin-top: 18px;
+      font-size: calc(14px * var(--font-scale));
+      font-weight: 700;
+      color: var(--ink);
+      padding-left: 14px;
+      border-left: 3px solid var(--green-deep);
+    }
+
+    /* ── Footer (Pure #000000, 1-line JLAB intro) ── */
+    .site-footer {
+      background: var(--black);
+      color: var(--on-dark);
+      border-top: 1px solid var(--on-dark-line);
+      padding-top: 44px;
+      padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .footer-jlab {
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.6;
+      color: var(--on-dark-muted);
+    }
+
+    .footer-jlab strong {
+      color: var(--on-dark);
+      font-weight: 700;
+    }
+
+    /* ── Responsive Breakpoints (Mobile 390px-first → Desktop) ── */
+    @media (min-width: 720px) {
+      .header-nav {
+        display: flex;
+      }
+
+      .values-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .flow-steps {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .bomi-card {
+        grid-template-columns: minmax(260px, 0.85fr) 1.15fr;
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+
+      .summary-layout {
+        grid-template-columns: 0.85fr 1.15fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header: Completed 봄날 + red square seal CI lockup -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="ci-lockup" aria-label="봄날 홈">
+        <span class="ci-wordmark">봄날</span>
+        <span class="ci-seal" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="20" height="20" fill="none" role="presentation">
+            <text x="14" y="13" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700" font-family="AppleMyungjo, NanumMyeongjo, Batang, Georgia, serif">봄</text>
+            <text x="14" y="23.5" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700" font-family="AppleMyungjo, NanumMyeongjo, Batang, Georgia, serif">날</text>
+          </svg>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="주요 구역">
+        <a href="#values">핵심 가치</a>
+        <a href="#flow">기록 흐름</a>
+        <a href="#summary">진료 요약</a>
+        <a href="#bomi">봄이</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="size-toggle" id="textSizeBtn" aria-pressed="false" aria-label="큰 글씨로 보기 전환">
+          <span aria-hidden="true">가</span>
+          <span id="textSizeLabel">큰 글씨</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section (Pure #000000) -->
+    <section class="hero dark-section" aria-labelledby="hero-heading">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal is-visible">
+          <div class="hero-brand-line">
+            <div class="ci-lockup ci-lockup--hero">
+              <span class="ci-wordmark">봄날</span>
+              <span class="ci-seal" aria-hidden="true">
+                <svg viewBox="0 0 28 28" width="26" height="26" fill="none" role="presentation">
+                  <text x="14" y="13" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700" font-family="AppleMyungjo, NanumMyeongjo, Batang, Georgia, serif">봄</text>
+                  <text x="14" y="23.5" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700" font-family="AppleMyungjo, NanumMyeongjo, Batang, Georgia, serif">날</text>
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <h1 id="hero-heading" class="hero-title">
+            기억에 맡기지 마세요,<br>
+            <span class="accent">봄날에 남기세요.</span>
+          </h1>
+
+          <p class="hero-sub">
+            하루의 짧은 메모와 사진 한 장을 차곡차곡 엮어,
+            다음 진료실에서 꼭 필요한 한 장의 요약으로 되살려 드립니다.
+          </p>
+
+          <div class="hero-keywords" aria-label="핵심 가치">
+            <span>남기기</span>
+            <span class="dot" aria-hidden="true">·</span>
+            <span>잇기</span>
+            <span class="dot" aria-hidden="true">·</span>
+            <span>되살리기</span>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#flow" class="scroll-link">기록 흐름 살펴보기 ↓</a>
+            <a href="#summary" class="scroll-link scroll-link--ghost">요약 카드 미리보기</a>
+          </div>
+        </div>
+
+        <aside class="hero-emblem reveal is-visible" aria-label="봄날의 정리 방식">
+          <div class="hero-emblem-caption">
+            <span>하루에서 진료실까지</span>
+            <span class="badge-live">3단계 흐름</span>
+          </div>
+          <div class="hero-visual-row">
+            <span class="hero-visual-index">01</span>
+            <div class="hero-visual-text">
+              <strong>그날의 메모와 사진</strong>
+              <span>처방전, 검사지, 몸의 작은 변화까지 있는 그대로 남깁니다.</span>
+            </div>
+          </div>
+          <div class="hero-visual-row">
+            <span class="hero-visual-index">02</span>
+            <div class="hero-visual-text">
+              <strong>흐름으로 이어 두기</strong>
+              <span>날짜와 병원, 복용 기록이 자연스럽게 한 줄기로 연결됩니다.</span>
+            </div>
+          </div>
+          <div class="hero-visual-row">
+            <span class="hero-visual-index">03</span>
+            <div class="hero-visual-text">
+              <strong>다음 진료 한 장 요약</strong>
+              <span>긴 설명 없이도 핵심 변화와 질문을 한눈에 꺼내 봅니다.</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3 Core Values (Light Surface) -->
+    <section id="values" class="light-section section-pad" aria-labelledby="values-heading">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">CORE VALUES</span>
+          <h2 id="values-heading" class="section-title">
+            오래 기억하기보다,<br>차분히 남기는 습관.
+          </h2>
+          <p class="section-lead">
+            진료실에 앉으면 어제의 일도 가물가물해집니다.
+            봄날은 세 가지 단순한 원칙으로 일상의 기록을 지킵니다.
+          </p>
+        </div>
+
+        <div class="values-grid">
+          <article class="value-card reveal">
+            <div class="value-top">
+              <span class="value-num">01</span>
+              <span class="value-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                </svg>
+              </span>
+            </div>
+            <h3 class="value-name">남기기</h3>
+            <p class="value-desc">
+              종이 처방전, 검사 결과지, 잠깐의 통증 메모까지.
+              꾸미려 애쓰지 않고 사진과 짧은 문장 그대로 남겨 둡니다.
+            </p>
+            <div class="value-note">사라지지 않는 하루의 근거</div>
+          </article>
+
+          <article class="value-card reveal">
+            <div class="value-top">
+              <span class="value-num">02</span>
+              <span class="value-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+              </span>
+            </div>
+            <h3 class="value-name">잇기</h3>
+            <p class="value-desc">
+              서로 다른 날 찍은 사진과 메모를 날짜와 병원 흐름에 맞춰 묶어 줍니다.
+              흩어진 조각이 하나의 이야기가 됩니다.
+            </p>
+            <div class="value-note">전후 변화가 보이는 맥락</div>
+          </article>
+
+          <article class="value-card reveal">
+            <div class="value-top">
+              <span class="value-num">03</span>
+              <span class="value-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="8" y1="13" x2="16" y2="13"></line>
+                  <line x1="8" y1="17" x2="13" y2="17"></line>
+                </svg>
+              </span>
+            </div>
+            <h3 class="value-name">되살리기</h3>
+            <p class="value-desc">
+              다음 진료 전, 지난 기록에서 꼭 짚어야 할 변화와 질문을 한 장으로 정리합니다.
+              급한 순간에도 차분하게 꺼내 볼 수 있습니다.
+            </p>
+            <div class="value-note">진료실에서 바로 읽히는 요약</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Record Flow (Pure #000000) -->
+    <section id="flow" class="dark-section section-pad" aria-labelledby="flow-heading">
+      <div class="container">
+        <div class="flow-header-row reveal">
+          <div>
+            <span class="eyebrow">RECORD FLOW</span>
+            <h2 id="flow-heading" class="section-title">
+              하루 메모·사진에서<br>다음 진료 한 장 요약까지.
+            </h2>
+            <p class="section-lead">
+              복잡한 입력 칸을 채울 필요가 없습니다.
+              평소처럼 찍고 적어 두시면, 세 단계를 거쳐 진료 준비가 끝납니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="flow-tabs" role="tablist" aria-label="기록 흐름 단계 선택">
+          <button type="button" class="flow-tab" role="tab" aria-selected="true" data-step="1">1. 남기기</button>
+          <button type="button" class="flow-tab" role="tab" aria-selected="false" data-step="2">2. 잇기</button>
+          <button type="button" class="flow-tab" role="tab" aria-selected="false" data-step="3">3. 요약하기</button>
+        </div>
+
+        <div class="flow-steps">
+          <article class="flow-step is-active reveal" data-step-card="1">
+            <div class="flow-step-head">
+              <span class="flow-step-badge">STEP 01</span>
+              <h3 class="flow-step-title">사진과 메모 남기기</h3>
+            </div>
+            <p class="flow-step-body">
+              처방전, 검사지, 약 봉투를 사진으로 찍거나
+              그날의 컨디션을 한 줄 메모로 가볍게 남겨 둡니다.
+            </p>
+            <div class="flow-step-example">
+              <span class="ex-label">입력 예시</span>
+              “아침에 약간 어지러웠음. 식후 복용 후 한 시간 뒤 괜찮아짐.”
+            </div>
+          </article>
+
+          <article class="flow-step reveal" data-step-card="2">
+            <div class="flow-step-head">
+              <span class="flow-step-badge">STEP 02</span>
+              <h3 class="flow-step-title">날짜·병원 흐름 잇기</h3>
+            </div>
+            <p class="flow-step-body">
+              새로 남긴 기록을 기존 복용 내역과 지난 날짜에 맞춰 나란히 잇습니다.
+              빠지거나 겹치는 부분 없이 차근차근 정리합니다.
+            </p>
+            <div class="flow-step-example">
+              <span class="ex-label">정리 예시</span>
+              지난달 진료 메모와 이번 주 혈압 수치 변화를 같은 타임라인으로 연결
+            </div>
+          </article>
+
+          <article class="flow-step reveal" data-step-card="3">
+            <div class="flow-step-head">
+              <span class="flow-step-badge">STEP 03</span>
+              <h3 class="flow-step-title">한 장 요약으로 되살리기</h3>
+            </div>
+            <p class="flow-step-body">
+              다음 진료일에 맞춰 최근 변화, 복용 중인 약,
+              여쭤볼 질문을 큰 글씨 한 장으로 깔끔하게 모읍니다.
+            </p>
+            <div class="flow-step-example">
+              <span class="ex-label">활용 예시</span>
+              대기실에서 30초만 훑어보고 진료실에서 바로 핵심부터 전달
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Static Preview of "다음 진료 한 장 요약" Card (Light Surface) -->
+    <section id="summary" class="light-section section-pad" aria-labelledby="summary-heading">
+      <div class="container summary-layout">
+        <div class="reveal">
+          <span class="eyebrow">ONE-PAGE SUMMARY</span>
+          <h2 id="summary-heading" class="section-title">
+            다음 진료 한 장 요약,<br>미리 만나보세요.
+          </h2>
+          <p class="section-lead">
+            짧은 진료 시간 안에 중요한 이야기를 놓치지 않도록,
+            꼭 필요한 세 묶음만 담아 한눈에 읽히게 정리한 정적 예시 카드입니다.
+          </p>
+        </div>
+
+        <figure class="summary-mockup reveal" aria-label="다음 진료 한 장 요약 예시 카드">
+          <div class="mockup-banner">
+            <span class="mockup-pill">미리보기 예시</span>
+            <span class="mockup-disclaimer">가상의 샘플 데이터입니다</span>
+          </div>
+
+          <h3 class="mockup-title">다음 진료 한 장 요약</h3>
+          <p class="mockup-meta">예시 진료과 · OO내과 &nbsp;|&nbsp; 정리 기간 · 최근 4주</p>
+
+          <div class="mockup-block">
+            <div class="mockup-block-title">최근 기록 요약</div>
+            <div class="mockup-metrics">
+              <div class="metric-box">
+                <div class="label">평균 아침 혈압</div>
+                <div class="val">128 / 81</div>
+              </div>
+              <div class="metric-box">
+                <div class="label">남긴 하루 메모</div>
+                <div class="val">14건</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mockup-block">
+            <div class="mockup-block-title">눈여겨볼 변화</div>
+            <ul class="mockup-list">
+              <li>
+                <span class="bullet" aria-hidden="true"></span>
+                <span>오전 복용 뒤 가벼운 어지럼증 메모가 2회 있었습니다.</span>
+              </li>
+              <li>
+                <span class="bullet" aria-hidden="true"></span>
+                <span>최근 2주간 저녁 산책 후 수면 만족도가 안정적입니다.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mockup-block">
+            <div class="mockup-block-title">진료실에서 물어볼 질문</div>
+            <ul class="mockup-list">
+              <li>
+                <span class="bullet" aria-hidden="true"></span>
+                <span>현재 약 복용 시간대를 식사 후로 조정해도 괜찮을까요?</span>
+              </li>
+              <li>
+                <span class="bullet" aria-hidden="true"></span>
+                <span>다음 검사 전까지 따로 주의할 수치가 있을까요?</span>
+              </li>
+            </ul>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Friendly Illustrated Card for 봄이 Mascot -->
+    <section id="bomi" class="paper-section section-pad" aria-labelledby="bomi-heading">
+      <div class="container">
+        <article class="bomi-card reveal">
+          <div class="bomi-art" aria-label="봄이 마스코트 일러스트">
+            <svg viewBox="0 0 220 170" fill="none" role="img" aria-label="새싹 친구 봄이">
+              <!-- Ground shadow -->
+              <ellipse cx="110" cy="146" rx="54" ry="10" fill="#DCE5DF"></ellipse>
+              <!-- Ceramic planter / warm rounded pot -->
+              <path d="M74 114H146L138 142C136.5 147 132 150 127 150H93C88 150 83.5 147 82 142L74 114Z" fill="#191F28"></path>
+              <rect x="68" y="106" width="84" height="12" rx="6" fill="#2C3630"></rect>
+              <!-- Sprout stem -->
+              <path d="M110 106V68" stroke="#0F5B2E" stroke-width="6" stroke-linecap="round"></path>
+              <!-- Left leaf -->
+              <path d="M108 78C90 78 72 64 70 46C88 45 104 58 108 78Z" fill="#0F5B2E"></path>
+              <path d="M104 75C94 69 84 61 77 52" stroke="#E7F3EC" stroke-width="2.2" stroke-linecap="round" opacity="0.7"></path>
+              <!-- Right leaf -->
+              <path d="M112 72C130 72 148 56 150 36C132 36 116 50 112 72Z" fill="#1F8A4C"></path>
+              <path d="M116 68C126 61 136 52 142 43" stroke="#E7F3EC" stroke-width="2.2" stroke-linecap="round" opacity="0.7"></path>
+              <!-- Friendly calm face on the pot -->
+              <circle cx="96" cy="129" r="3" fill="#FFFFFF"></circle>
+              <circle cx="124" cy="129" r="3" fill="#FFFFFF"></circle>
+              <path d="M103 135C105.5 138 114.5 138 117 135" stroke="#35C759" stroke-width="2.8" stroke-linecap="round"></path>
+              <!-- Tiny warm red accent seal dot floating gently -->
+              <rect x="156" y="28" width="12" height="12" rx="3" fill="#B82A24"></rect>
+              <circle cx="60" cy="36" r="4" fill="#35C759"></circle>
+            </svg>
+          </div>
+
+          <div>
+            <span class="bomi-tag">COMPANION · 봄이</span>
+            <h2 id="bomi-heading" class="bomi-title">
+              기록을 차분히 돌보는<br>작은 새싹 친구, 봄이.
+            </h2>
+            <p class="bomi-desc">
+              봄이는 재촉하지 않습니다. 오늘 남긴 메모를 제자리에 정리해 두고,
+              다음 진료 전날이면 놓치지 말아야 할 변화를 조용히 챙겨 주는 봄날의 동반자입니다.
+            </p>
+            <p class="bomi-note">
+              진단이나 처방을 대신하지 않으며, 기록된 사실을 바탕으로 질문 준비를 돕습니다.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: Completed CI Lockup + 1-line JLAB intro -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="ci-lockup" aria-label="봄날">
+        <span class="ci-wordmark">봄날</span>
+        <span class="ci-seal" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="20" height="20" fill="none" role="presentation">
+            <text x="14" y="13" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700" font-family="AppleMyungjo, NanumMyeongjo, Batang, Georgia, serif">봄</text>
+            <text x="14" y="23.5" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700" font-family="AppleMyungjo, NanumMyeongjo, Batang, Georgia, serif">날</text>
+          </svg>
+        </span>
+      </div>
+
+      <p class="footer-jlab">
+        <strong>JLAB · Journal Laboratory</strong> — 우린 기록을 연구합니다.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Comfortable text-size toggle for senior/low-vision readability
+      var sizeBtn = document.getElementById('textSizeBtn');
+      var sizeLabel = document.getElementById('textSizeLabel');
+      if (sizeBtn && sizeLabel) {
+        sizeBtn.addEventListener('click', function () {
+          var isLarge = document.documentElement.classList.toggle('text-lg');
+          sizeBtn.setAttribute('aria-pressed', isLarge ? 'true' : 'false');
+          sizeLabel.textContent = isLarge ? '기본 글씨' : '큰 글씨';
+        });
+      }
+
+      // 2. Interactive 3-step record flow highlight
+      var tabs = document.querySelectorAll('.flow-tab');
+      var cards = document.querySelectorAll('.flow-step');
+      if (tabs.length && cards.length) {
+        tabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            var targetStep = tab.getAttribute('data-step');
+            tabs.forEach(function (t) {
+              t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+            });
+            cards.forEach(function (card) {
+              var active = card.getAttribute('data-step-card') === targetStep;
+              card.classList.toggle('is-active', active);
+            });
+          });
+        });
+      }
+
+      // 3. Tasteful scroll reveal (honors prefers-reduced-motion)
+      var prefersReduced = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var revealItems = document.querySelectorAll('.reveal');
+
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        revealItems.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        root: null,
+        rootMargin: '0px 0px -8% 0px',
+        threshold: 0.12
+      });
+
+      revealItems.forEach(function (el) {
+        if (!el.classList.contains('is-visible')) {
+          observer.observe(el);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
